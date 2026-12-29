@@ -2,13 +2,13 @@
 
 Public URL: https://pc.chicken-alhena.ts.net:8443/movies/
 
-The public directory container in `../tailscale` routes `/movies/` to `movies:8095`
-over the `movie-public` Docker network. It uses the existing Tailscale Funnel
-root on port 8443. For local access use `http://127.0.0.1:8095/movies/`.
+Tailscale Funnel routes `/movies` directly to `http://127.0.0.1:8095/movies`.
+The target includes `/movies` to preserve the prefix and the redirect from
+`/movies` to `/movies/`. The public directory links to the site, but the
+dashboard runs independently in its own Docker Compose project.
 
 ## Deployment
 
-On a new host, create the shared network with `docker network create movie-public`.
 Set `WORKBOOK_URL` in a private `.env` to the OneDrive Excel download URL
 (the share link with `?download=1`). Then run:
 
@@ -18,8 +18,17 @@ docker compose logs --tail 10 movies
 curl -fsS http://127.0.0.1:8095/movies/health
 ```
 
-For a fresh install also build and start the landing project as described in
-`../tailscale/README.md`. The public health check is `/movies/health`.
+The existing route persists across updates. On a fresh deployment, check
+`tailscale serve status` first. If 8443 is the public listener and `/movies`
+is free, add only this route:
+
+```sh
+sudo tailscale funnel --bg --https=8443 --set-path=/movies http://127.0.0.1:8095/movies
+curl -fsS https://pc.chicken-alhena.ts.net:8443/movies/health
+```
+
+To retire this route, use `sudo tailscale funnel --https=8443 --set-path=/movies off`.
+Keep the `rankings` volume when replacing or stopping the container.
 
 ## Data and artwork
 

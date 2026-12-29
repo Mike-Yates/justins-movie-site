@@ -7,7 +7,6 @@ services:
       WORKBOOK_URL: ${WORKBOOK_URL:-}
     volumes:
       - rankings:/data
-    networks: [movie-public]
     read_only: true
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
@@ -25,6 +24,3 @@ services:
       start_period: 3s
 volumes:
   rankings:
-networks:
-  movie-public:
-    external: true
