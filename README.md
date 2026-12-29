@@ -42,8 +42,11 @@ URL, raw workbook and sync cache are outside the web directory.
 `python3 workbook.py /path/to/workbook.xlsx > snapshot.new` and replace
 `snapshot.json` only if the command succeeded. Rebuild the image afterward.
 
+The Collections page combines the Franchise column with selected Studio values,
+listed in `studioCollections` in `web/app.js`. A movie can be in several.
+
 Poster mappings use `Title|Year` keys in `posters.json` with numeric asset IDs
 under `web/posters/<id>.webp`. New films appear automatically with a title
 placeholder until artwork is added. Reordering rows does not change posters.
-Film artwork comes from TMDB and Cinemeta/MetaHub. The typefaces are DM Sans
-and Newsreader; icon and font licenses are in `web/`.
+Film artwork comes from TMDB and Cinemeta/MetaHub. The typeface is DM Sans;
+icon and font licenses are in `web/`.
