@@ -1,0 +1,7 @@
+*
+!web/
+!web/**
+!snapshot.json
+!posters.json
+!server.py
+!workbook.py
