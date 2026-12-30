@@ -48,8 +48,18 @@ def parse(data):
             rating = row.get(columns["Rating"])
             if not rating:
                 continue
-            movie = {key.lower(): row.get(columns[key], "") for key in
-                     ("Title", "Director", "Lead", "Studio", "Franchise", "Genre")}
+            # Studio is optional; the other text columns are required.
+            movie = {key.lower(): row.get(columns[key], "") if key in columns or key != "Studio" else ""
+                     for key in ("Title", "Director", "Lead", "Studio", "Genre")}
+            # Collection holds comma-separated names; a film can belong to several.
+            # A piece that is only a company suffix ("Monsters, Inc.") rejoins the name before it.
+            names = []
+            for piece in (p.strip() for p in row.get(columns["Collection"], "").split(",")):
+                if names and piece.rstrip(".").lower() in {"inc", "jr", "ltd", "co"}:
+                    names[-1] += ", " + piece
+                elif piece:
+                    names.append(piece)
+            movie["collections"] = list(dict.fromkeys(names))
             score = float(rating)
             year = int(row[columns["Year"]])
             if not movie["title"] or not 0 <= score <= 10 or not 1880 <= year <= 2100:

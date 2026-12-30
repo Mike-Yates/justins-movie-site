@@ -42,8 +42,9 @@ URL, raw workbook and sync cache are outside the web directory.
 `python3 workbook.py /path/to/workbook.xlsx > snapshot.new` and replace
 `snapshot.json` only if the command succeeded. Rebuild the image afterward.
 
-The Collections page combines the Franchise column with selected Studio values,
-listed in `studioCollections` in `web/app.js`. A movie can be in several.
+The Collections page uses the workbook's Collection column. A movie can be in
+several, separated by commas, so collection names cannot contain commas.
+Collections with a single film stay hidden until a second film joins them.
 
 Poster mappings use `Title|Year` keys in `posters.json` with numeric asset IDs
 under `web/posters/<id>.webp`. New films appear automatically with a title
