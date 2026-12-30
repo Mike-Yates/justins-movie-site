@@ -14,7 +14,7 @@ import workbook
 
 cache = Path("/data/movies.json")
 posters = json.loads(Path("posters.json").read_text())
-assets = {"/" + str(p.relative_to("web")): p for p in Path("web").rglob("*") if p.is_file()}
+assets = {"/" + p.relative_to("web").as_posix(): p for p in Path("web").rglob("*") if p.is_file()}
 assets["/"] = assets["/index.html"]
 
 
