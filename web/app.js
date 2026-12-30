@@ -28,8 +28,6 @@ const decade = year => Math.floor(year / 10) * 10;
 const normalize = text => text.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
 const names = { director:'Director', lead:'Lead', collection:'Collection', studio:'Studio', genre:'Genre',
   band:'Rating', decade:'Decade', format:'Format', year:'Year' };
-// These studios are listed as collections alongside the workbook's franchises.
-const studioCollections = ['DC','Disney','DreamWorks','Illumination','Laika','Lucasfilm','Marvel','MCU','Pixar'];
 const once = list => [...new Set(list.filter(Boolean))];
 const select = (key, options, value, label) =>
   `<select aria-label="${label}" data-select="${key}">${options.map(([v, name]) =>
@@ -52,7 +50,7 @@ function prepare(data) {
   const first = Math.min(...years), last = Math.max(...years);
   const timeline = [];
   for (let y = decade(first); y <= decade(last); y += 10) timeline.push(y);
-  movies.forEach(m => { m.collection = once([m.franchise, studioCollections.includes(m.studio) && m.studio]); });
+  movies.forEach(m => { m.collection = once(m.collections || []); });
   // A collection with a single film stays in the data but is hidden until a second film joins it.
   const sizes = new Map();
   for (const label of movies.flatMap(m => m.collection)) sizes.set(label, (sizes.get(label) || 0) + 1);
@@ -300,8 +298,24 @@ function pageTitle(title, intro) {
 
 // One card per collection: a fan of its best posters, its average, a strip with one
 // slice per film (coloured like the stars, best to worst), and its peak and low.
+// Collection kinds. Anything not listed here is treated as a series. Names must match the
+// workbook's Collection column exactly.
+const collectionKinds = {
+  label: ['Marvel', 'DC', 'Disney Animation', 'Disney Live Action', 'Disney Princess', 'Disney Renaissance',
+    'Pixar', 'DreamWorks Animation', 'Illumination', 'Blue Sky', 'Laika', 'Rankin/Bass'],
+  universe: ['MCU', 'DCEU', 'Star Wars', 'Wizarding World', 'Sony Spider-Man Universe', 'Spider-Man',
+    'X-Men', 'Batman', 'Pokemon', 'Scooby-Doo', 'Looney Tunes']
+};
+const kindOf = label => Object.keys(collectionKinds).find(kind => collectionKinds[kind].includes(label)) || 'series';
+
+// Posters already shown higher on the page, so nested collections (Star Wars and its
+// trilogies) don't repeat the same three posters.
+let shownPosters = new Set();
+
 function seriesCard(d) {
-  const fan = d.films.slice(0, 3);
+  const fresh = d.films.filter(m => !shownPosters.has(m.id));
+  const fan = [...fresh, ...d.films.filter(m => shownPosters.has(m.id))].slice(0, 3);
+  fan.forEach(m => shownPosters.add(m.id));
   const order = fan.length === 3 ? [1, 0, 2] : [0, 1]; // best film sits in front, in the middle
   const peak = d.films[0], low = d.films.at(-1);
   return `<a class="series" href="${link({collection:d.label})}">
@@ -313,32 +327,36 @@ function seriesCard(d) {
   </a>`;
 }
 
-function seriesShelf(title, note, list) {
+function seriesShelf(title, note, list, limit = 10) {
   return `<section class="shelf series-shelf">
     <div class="section-head"><div><h2>${title}</h2><p>${note}</p></div>
       <div class="pair">${control('chevron-left',`Previous: ${title}`,'data-scroll="-1"')}
       ${control('chevron-right',`Next: ${title}`,'data-scroll="1"')}</div></div>
-    <div class="posters series-rail">${list.slice(0,10).map(seriesCard).join('')}</div>
+    <div class="posters series-rail">${list.slice(0, limit).map(seriesCard).join('')}</div>
   </section>`;
 }
 
 function collectionsPage() {
   const all = groups('collection');
-  const sized = all.filter(d => d.count >= 3);
+  const of = kind => all.filter(d => kindOf(d.label) === kind);
+  const series = of('series').filter(d => d.count >= 3);
+  const best = (a,b) => b.rating-a.rating;
   const spread = d => d.films[0].rating - d.films.at(-1).rating;
   const byName = [...all].sort((a,b) => a.label.localeCompare(b.label));
+  shownPosters = new Set();
   main.innerHTML = `<div class="wrap page">${pageTitle('Collections',
-      `${all.length} series and studios with two or more films. Select one to see every film in it.`)}
-    ${seriesShelf('Best series', 'Highest average, three or more films.', [...sized].sort((a,b) => b.rating-a.rating))}
-    ${seriesShelf('The big franchises', 'The ten largest collections, best first.', [...all].sort((a,b) => b.count-a.count).slice(0,10).sort((a,b) => b.rating-a.rating))}
-    ${seriesShelf('All over the map', 'The biggest gap between the best and worst film.', [...sized].sort((a,b) => spread(b)-spread(a)))}
-    ${seriesShelf('Ones to skip', 'Lowest average, three or more films.', [...sized].sort((a,b) => a.rating-b.rating))}
+      `${all.length} studios, universes and series with two or more films. Select one to see every film in it.`)}
+    ${seriesShelf('Franchises & universes', 'Big shared worlds that span several series, best first.', of('universe').sort(best), Infinity)}
+    ${seriesShelf('Best series', 'Highest average, three or more films.', [...series].sort(best))}
+    ${seriesShelf('Studios & labels', 'House styles and brand lines, best first.', of('label').sort(best), Infinity)}
+    ${seriesShelf('All over the map', 'The biggest gap between the best and worst film.', all.filter(d => d.count >= 3).sort((a,b) => spread(b)-spread(a)))}
+    ${seriesShelf('Ones to skip', 'Lowest average, three or more films.', [...series].sort((a,b) => a.rating-b.rating))}
     <details class="panel all-groups"><summary><h2>All collections</h2><span>${all.length} · A–Z</span></summary>
       <input type="search" id="group-search" aria-label="Search collections" placeholder="Search collections…">
       <div id="groups"></div></details></div>`;
   const render = query => {
     $('#groups').innerHTML = byName.filter(d => normalize(d.label).includes(normalize(query))).map(d =>
-      `<a class="measure" href="${link({collection:d.label})}"><span>${esc(d.label)} <small>(${d.count})</small></span>
+      `<a class="measure" href="${link({collection:d.label})}"><span>${esc(d.label)} <small>(${d.count}) · ${{label:'Studio', universe:'Universe', series:'Series'}[kindOf(d.label)]}</small></span>
       <span class="track"><b style="width:${d.rating*10}%"></b></span><b>${ratingInline(d.rating)}</b></a>`).join('') || '<p>No matches.</p>';
   };
   render('');
@@ -398,7 +416,7 @@ function details(m) {
     <h2 id="dialog-title">${esc(m.title)}</h2>
     <p>${m.year} · ${m.format}</p>
     <div class="scores"><b>${rating(m.rating)}<small>/ 10</small></b></div>
-    <dl>${['director','lead','genre','studio','collection'].filter(k => m[k].length).map(k =>
+    <dl>${['director','lead','genre','studio','collection'].filter(k => m[k]?.length).map(k =>
       `<dt>${names[k]}${m[k].length > 1 && Array.isArray(m[k]) ? 's' : ''}</dt><dd>${[m[k]].flat().map(v => `<a href="${link({[k]:v})}">${esc(v)}</a>`).join(', ')}</dd>`).join('')}</dl>
     </div></div>`, 'detail');
 }
