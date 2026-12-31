@@ -67,9 +67,9 @@ def parse(data):
             movie.update(year=year, rating=score,
                          stars=5 if score >= minimum else max(.5, math.floor(score) / 2),
                          animated=row.get(columns["Animated"]) == "Animated",
-                         # Optional column: "Yes" marks a favorite; "No" or blank does not.
+                         # Optional column: "Y" or "Yes" marks a favorite; "N", "No" or blank does not.
                          favorite="Favorite" in columns and
-                                  row.get(columns["Favorite"], "").strip().lower() == "yes")
+                                  row.get(columns["Favorite"], "").strip().lower() in {"y", "yes", "true"})
             movies.append(movie)
         if not movies:
             raise ValueError("Empty rankings")
