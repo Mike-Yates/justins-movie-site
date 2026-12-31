@@ -86,7 +86,8 @@ function hero() {
   const stats = [
     ['film', movies.length, '', 'Movies watched', '#rankings'],
     ['star', avg(movies).toFixed(1), '/ 10', 'Average rating', '#rankings'],
-    ['trophy', movies.filter(m => m.rating >= 9).length, '', 'Rated 9 or higher', '#rankings']
+    ['trophy', movies.filter(m => m.rating >= 9).length, '', 'Rated 9 or higher', '#rankings'],
+    ['heart', movies.filter(m => m.favorite).length, '', 'Favorites', '#favorites']
   ];
   const [image, title] = heroSlides[slide];
   const film = movies.find(m => m.title === title);
@@ -170,7 +171,7 @@ function shelf(bottom) {
         ${movieImage(m)}<span class="position">${bottom ? m.lowRank : m.rank}</span>
         <strong>${esc(m.title)}</strong>
         <span class="tile-sub">${m.year} <b>${rating(m.rating)}</b></span>
-      </button>${m.rating === 10 ? perfectTag() : ''}</div>`).join('')}</div>
+      </button>${m.rating === 10 || m.favorite ? `<span class="tile-tags">${m.rating === 10 ? perfectTag() : ''}${m.favorite ? favTag() : ''}</span>` : ''}</div>`).join('')}</div>
   </section>`;
 }
 
@@ -246,7 +247,6 @@ function perfectPage() {
         <stop offset=".45" stop-color="#ffcf4a"/><stop offset="1" stop-color="#c88a12"/></radialGradient></defs></svg>
     <section class="podium wrap">
       <div class="crest">${laurel('left')}<div>
-        <p class="kicker">Hall of fame</p>
         <h1>Perfect Movies</h1></div>${laurel('right')}</div>
       <p class="tagline">Movies I find no fault in. Not necessarily my favorites, but cinematic perfection.</p>
       <p class="tally">${films.length} of ${movies.length} movies · ${share(films.length)} have earned a perfect 10</p>
@@ -263,32 +263,31 @@ function perfectPage() {
 
 const heartPath = 'M12 21s-7.4-4.5-9.9-9.2C.4 8.4 2.3 4 6.4 4c2.3 0 3.8 1.3 5.6 3.4C13.8 5.3 15.3 4 17.6 4c4.1 0 6 4.4 4.3 7.8C19.4 16.5 12 21 12 21z';
 const heart = cls => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${heartPath}"/></svg>`;
-// Shown until the workbook's Favorite column marks at least one film "Yes".
-const previewFavorites = ['The Incredibles', 'Sky High', 'Space Jam'];
+// Pink heart that marks a favorite and links to the Favorites page. The labeled form
+// ("♥ Favorite") is for roomier spots like the movie popup.
+const favTag = (labeled = false) => `<a class="fav-tag${labeled ? ' labeled' : ''}" href="#favorites"` +
+  ` title="One of my favorites" aria-label="One of my favorites. See all favorites">${heart('')}${labeled ? 'Favorite' : ''}</a>`;
 
 function favoritesPage() {
-  const marked = movies.filter(m => m.favorite);
-  const preview = !marked.length;
-  const films = preview ? previewFavorites.map(title => movies.find(m => m.title === title)).filter(Boolean) : marked;
+  // Alphabetical, ignoring a leading "The", "A" or "An" (The Dark Knight files under D).
+  const sortKey = m => m.title.replace(/^(the|an?)\s+/i, '');
+  const films = movies.filter(m => m.favorite)
+    .sort((a,b) => sortKey(a).localeCompare(sortKey(b), 'en', {numeric:true, sensitivity:'base'}));
   // Scattered background hearts: [left %, top px, size px, rotation°].
   const floaters = [[8,70,26,-18],[18,220,14,12],[29,40,12,-8],[71,52,16,14],[82,200,28,20],[92,90,12,-12],[61,250,10,8],[40,270,9,-20]];
   main.innerHTML = `<div class="favorites">
     <section class="love wrap">
       ${floaters.map(([x,y,s,r]) => `<span class="floater" style="left:${x}%;top:${y}px;width:${s}px;rotate:${r}deg">${heart('')}</span>`).join('')}
       ${heart('crest-heart')}
-      <p class="kicker">Close to my heart</p>
       <h1>Favorites</h1>
-      <p class="tagline">Good or bad, these hold a special place in my heart.</p>
-      <p class="tally">${preview ? 'A first look. The full list is on its way.' : `${films.length} favorite${films.length === 1 ? '' : 's'}, in no particular order`}</p>
+      <p class="tagline">Good or bad, these movies rule. Each one holds a special place in my heart.</p>
+      <p class="tally">${films.length} favorite${films.length === 1 ? '' : 's'}</p>
     </section>
     <div class="wrap fav-grid">${films.map(m => `<article class="fav">
-      <button data-film="${m.id}" aria-label="${esc(m.title)} (${m.year})">${movieImage(m)}${heart('fav-heart')}</button>
+      <button data-film="${m.id}" aria-label="${esc(m.title)} (${m.year})">${movieImage(m)}<span class="fav-tag" aria-hidden="true">${heart('')}</span></button>
       <h2>${esc(m.title)}</h2>
       <p>${m.year} · ${ratingInline(m.rating)}</p>
-    </article>`).join('')}
-    ${preview ? Array.from({length:3}, (_, i) => `<div class="fav ghost" style="--fade:${(0.6 - i * 0.18).toFixed(2)}" aria-hidden="true">
-      <span class="poster">${heart('')}</span><span class="line"></span><span class="line short"></span></div>`).join('') : ''}</div>
-    ${preview ? `<p class="soon wrap">${heart('')}More favorites coming soon</p>` : ''}
+    </article>`).join('') || '<p class="tagline">No favorites yet.</p>'}</div>
   </div>`;
 }
 
@@ -392,7 +391,7 @@ function rankings(params) {
     $('#rows').insertAdjacentHTML('beforeend', list.slice(shown,shown+40).map(m =>
       // The title button's hit area covers the whole row, so the Perfect Movie link can sit beside it.
       `<div class="result"><span>${m.rank}</span>
-      <span>${movieImage(m)}<span class="title-stack"><button class="open" data-film="${m.id}"><strong>${esc(m.title)}<small>${m.year}</small></strong></button>${m.rating === 10 ? perfectTag() : ''}</span></span>
+      <span>${movieImage(m)}<span class="title-stack"><span class="title-line"><button class="open" data-film="${m.id}"><strong>${esc(m.title)}<small>${m.year}</small></strong></button>${m.favorite ? favTag() : ''}</span>${m.rating === 10 ? perfectTag() : ''}</span></span>
       <span>${esc(m.director)}</span><span>${esc(m.genre)}</span><span class="pills">${pills(m.collection)}</span>
       <b>${rating(m.rating)}</b></div>`).join(''));
     shown += 40;
@@ -412,7 +411,7 @@ function openDialog(html, type) {
 
 function details(m) {
   openDialog(`<div class="details">${movieImage(m)}<div>
-    <div class="rank">Rank #${m.rank}${m.rating === 10 ? perfectTag() : ''}</div>
+    <div class="rank">Rank #${m.rank}${m.rating === 10 ? perfectTag() : ''}${m.favorite ? favTag(true) : ''}</div>
     <h2 id="dialog-title">${esc(m.title)}</h2>
     <p>${m.year} · ${m.format}</p>
     <div class="scores"><b>${rating(m.rating)}<small>/ 10</small></b></div>
