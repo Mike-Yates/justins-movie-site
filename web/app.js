@@ -21,6 +21,14 @@ const rating = value => badge(ratingText(value), ratingStep(value));
 // Compact form for running text and dense lists: the number, then a small star in the same colour.
 const ratingInline = value => `<i class="rating-inline s${ratingStep(value)}">${ratingText(value)}` +
   `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${starPath}"/></svg></i>`;
+// Films I haven't seen yet get an empty grey star in place of a rating.
+const unrated = () => `<i class="rating unseen" role="img" aria-label="Not seen yet" title="Not seen yet">` +
+  `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${starPath}"/></svg></i>`;
+const unratedInline = () => `<i class="rating-inline unseen" role="img" aria-label="Not seen yet">` +
+  `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${starPath}"/></svg></i>`;
+const score = m => m.unseen ? unrated() : rating(m.rating);
+// Unseen films sort below every rating.
+const sortValue = m => m.unseen ? -1 : m.rating;
 const share = n => (100 * n / movies.length).toFixed(1) + '%';
 // Whole-point rating bands (1–1.9 … 9–9.9), with perfect 10s in a band of their own.
 const bandLabel = value => value === 10 ? '10' : `${Math.floor(value)}–${Math.floor(value)}.9`;
@@ -32,8 +40,9 @@ const once = list => [...new Set(list.filter(Boolean))];
 const select = (key, options, value, label) =>
   `<select aria-label="${label}" data-select="${key}">${options.map(([v, name]) =>
     `<option value="${esc(v)}" ${String(v) === String(value) ? 'selected' : ''}>${esc(name)}</option>`).join('')}</select>`;
+// A perfect 10's poster glows like its star.
 const movieImage = m => m.poster != null
-  ? `<img class="poster" src="/movies/posters/${m.poster}.webp" alt="" loading="lazy">`
+  ? `<img class="poster${m.rating === 10 ? ' glow' : ''}" src="/movies/posters/${m.poster}.webp" alt="" loading="lazy">`
   : `<span class="poster placeholder">${icon('film')}${esc(m.title)}</span>`;
 const heroSlides = [
   ['shawshank', 'The Shawshank Redemption'],
@@ -41,38 +50,42 @@ const heroSlides = [
   ['spider', 'Spider-Man: Across the Spider-Verse'],
   ['empire', 'The Empire Strikes Back']
 ];
-let movies, ranked, decades, bands, hues;
+// `movies` holds only the films I've rated, so every count, average and rank ignores unseen
+// ones. `everyone` adds the unseen films, for the Rankings toggle, search and collections.
+let movies, unseen, everyone, ranked, bands, hues;
 let slide = 0, percent = false;
 
 function prepare(data) {
   movies = data.movies;
+  unseen = (data.unseen || []).map(m => ({...m, unseen:true}));
+  everyone = [...movies, ...unseen];
   const years = movies.map(m => m.year);
   const first = Math.min(...years), last = Math.max(...years);
-  const timeline = [];
-  for (let y = decade(first); y <= decade(last); y += 10) timeline.push(y);
-  movies.forEach(m => { m.collection = once(m.collections || []); });
-  // A collection with a single film stays in the data but is hidden until a second film joins it.
+  everyone.forEach(m => { m.collection = once(m.collections || []); });
+  // A collection with a single film stays in the data but is hidden until a second film
+  // (seen or not) joins it.
   const sizes = new Map();
-  for (const label of movies.flatMap(m => m.collection)) sizes.set(label, (sizes.get(label) || 0) + 1);
-  movies.forEach((m, id) => {
+  for (const label of everyone.flatMap(m => m.collection)) sizes.set(label, (sizes.get(label) || 0) + 1);
+  everyone.forEach((m, id) => {
     m.id = id;
     m.decade = decade(m.year) + 's';
-    m.band = bandLabel(m.rating);
+    m.band = m.unseen ? null : bandLabel(m.rating);
     m.format = m.animated ? 'Animated' : 'Live action';
     m.collection = m.collection.filter(label => sizes.get(label) > 1);
     m.search = normalize([m.title, m.director, m.lead, ...m.collection, m.year].join(' '));
   });
   // Spread pill colours around the colour wheel so neighbouring names look distinct.
-  hues = new Map(once(movies.flatMap(m => m.collection)).sort().map((label, i) => [label, Math.round(i * 137.508) % 360]));
+  // Collections with two or more seen films come first, so unseen films don't repaint them.
+  const seen = new Map();
+  for (const label of movies.flatMap(m => m.collection)) seen.set(label, (seen.get(label) || 0) + 1);
+  const labels = once(everyone.flatMap(m => m.collection)).sort();
+  hues = new Map([...labels.filter(l => seen.get(l) > 1), ...labels.filter(l => !(seen.get(l) > 1))]
+    .map((label, i) => [label, Math.round(i * 137.508) % 360]));
   // Tied ratings share a rank, and the next rating skips ahead (1, 1, 1, 1, 5).
   const rank = (list, key) => list.forEach((m, i) => { m[key] = i && list[i-1].rating === m.rating ? list[i-1][key] : i+1; });
   ranked = [...movies].sort((a, b) => b.rating - a.rating);
   rank(ranked, 'rank');
   rank([...movies].sort((a, b) => a.rating - b.rating), 'lowRank');
-  decades = timeline.map(y => {
-    const group = movies.filter(m => m.decade === y + 's');
-    return {label: y + 's', count: group.length, rating: avg(group)};
-  });
   const lowest = Math.min(9, Math.floor(ranked.at(-1).rating));
   bands = Array.from({length:11-lowest}, (_, i) => {
     const label = bandLabel(lowest + i);
@@ -82,20 +95,21 @@ function prepare(data) {
     (data.synced ? `  ·  Synced ${new Date(data.synced).toLocaleString(undefined, {dateStyle:'medium', timeStyle:'short'})}` : '');
 }
 
+// One figure per tab, each linking to it.
 function hero() {
   const stats = [
-    ['film', movies.length, '', 'Movies watched', '#rankings'],
-    ['star', avg(movies).toFixed(1), '/ 10', 'Average rating', '#rankings'],
-    ['trophy', movies.filter(m => m.rating >= 9).length, '', 'Rated 9 or higher', '#rankings'],
-    ['heart', movies.filter(m => m.favorite).length, '', 'Favorites', '#favorites']
+    ['list-ordered', movies.length, 'Movies ranked', '#rankings'],
+    ['layers', listedCollections().length, 'Collections', '#collections'],
+    ['award', movies.filter(m => m.rating === 10).length, 'Perfect movies', '#perfect'],
+    ['heart', movies.filter(m => m.favorite).length, 'Favorites', '#favorites']
   ];
   const [image, title] = heroSlides[slide];
   const film = movies.find(m => m.title === title);
   return `<section class="hero ${image}">
     <div class="hero-body">
       <h1>Movie Dashboard</h1>
-      <div class="stats">${stats.map(([symbol, value, unit, label, href]) =>
-        `<a href="${href}"><div>${icon(symbol)}${value}<small>${unit}</small></div>${label}</a>`).join('')}</div>
+      <div class="stats">${stats.map(([symbol, value, label, href]) =>
+        `<a href="${href}"><div>${symbol === 'heart' ? heart('icon heart filled') : icon(symbol)}${value}</div>${label}</a>`).join('')}</div>
     </div>
     <div class="still">
       <div class="caption">
@@ -107,72 +121,44 @@ function hero() {
   </section>`;
 }
 
-// HTML hit areas keep the chart keyboard accessible. The line shares the bars'
-// percentage coordinates but has its own fixed 0–10 scale.
-function chart(key) {
-  const time = key === 'decade';
-  const data = time ? decades : bands;
-  const maximum = Math.max(...data.map(d => d.count));
-  const step = time ? Math.ceil(maximum/50)*10 : Math.ceil((maximum+1)/40)*10;
-  const ticks = time ? 5 : 4;
-  const top = ticks * step;
-  const label = n => !time && percent ? share(n) : n;
-  const points = data.map((d,i) => [100*(i+.5)/data.length, 100-d.rating*10]);
-  const segments = points.slice(1).map(([x,y],i) =>
-    Number.isFinite(y+points[i][1]) ? `M${points[i].join(' ')}L${x} ${y}` : '').join('');
-  return `<article class="panel chart ${key}">
-    <div class="panel-header"><h2>${time ? 'Movies by decade' : 'Rating distribution'}</h2>
-      ${control('expand','Expand ' + (time ? 'decade chart' : 'rating chart'), `data-expand="${key}"`)}</div>
-    <div class="chart-tools">${time ?
-      `<span class="legend"><b></b>Movies watched</span><span class="legend"><b class="line"></b>Avg. rating</span>` :
-      `<span class="legend"><b></b>${percent ? 'Share of movies' : 'Movies watched'}</span>
-      <div class="switch"><button data-pct="0" aria-pressed="${!percent}">Count</button><button data-pct="1" aria-pressed="${percent}">%</button></div>`}
+// Ratings in whole-number bands, each bar in its star colour. The dashed line marks the
+// average. HTML hit areas keep the chart keyboard accessible.
+function chart() {
+  const maximum = Math.max(...bands.map(d => d.count));
+  const step = Math.ceil((maximum+1)/40)*10, ticks = 4, top = ticks * step;
+  const label = n => percent ? share(n) : n;
+  const sorted = movies.map(m => m.rating).sort((a,b) => a-b);
+  const middle = sorted.length >> 1;
+  const median = sorted.length % 2 ? sorted[middle] : (sorted[middle-1] + sorted[middle]) / 2;
+  const mean = avg(movies);
+  // Band i covers [short, short+1), so the average sits that far across the plot.
+  const meanAt = 100 * (mean - bands[0].short) / bands.length;
+  return `<article class="panel chart">
+    <div class="panel-header"><h2>Rating distribution</h2>
+      ${control('expand','Expand rating chart','data-expand')}</div>
+    <div class="chart-tools">
+      <dl class="summary"><div><dt>Average</dt><dd>${ratingInline(mean)}</dd></div>
+        <div><dt>Median</dt><dd>${ratingInline(median)}</dd></div></dl>
+      <div class="switch"><button data-pct="0" aria-pressed="${!percent}">Count</button><button data-pct="1" aria-pressed="${percent}">%</button></div>
     </div>
-    <div class="plot" style="--bins:${data.length}">
-      ${Array.from({length:ticks+1},(_,i) => `<div class="gridline" style="bottom:${100*i/ticks}%">
-        <span>${label(i*step)}</span>${time ? `<span>${i*2}</span>`:''}</div>`).join('')}
-      ${data.map((d,i) => {
-        const extra = time ? (d.count ? `Avg. rating: ${rating(d.rating)}` : 'No movies') : `${share(d.count)} of movies`;
-        const bucket = time ? d.label : 'Rated ' + d.label;
-        const spoken = time && d.count ? `Average rating: ${d.rating.toFixed(1)}` : extra;
-        return `<a class="bin" href="${link({[key]:d.label})}" aria-label="${bucket}: ${d.count} movies. ${spoken}">
-          <span class="bar" style="height:${100*d.count/top}%">${time ? '' : `<strong>${label(d.count)}</strong>`}</span>
-          ${time && d.count ? `<b class="dot" style="top:${points[i][1]}%"></b>` : ''}
-          <span class="axis">${time ? `<span>${String(d.label).slice(0,2)}</span>${String(d.label).slice(2)}` : badge(d.short, d.step)}</span>
-          <span class="tip" style="--offset:${i<2?0:i>=data.length-2?100:50}%"><b>${bucket}</b> · ${d.count} movies<br>${extra}</span>
-        </a>`;
-      }).join('')}
-      ${time ? `<svg class="curve" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <path d="${segments}" vector-effect="non-scaling-stroke"/></svg>`:''}
+    <div class="plot" style="--bins:${bands.length}">
+      ${Array.from({length:ticks+1},(_,i) => `<div class="gridline" style="bottom:${100*i/ticks}%"><span>${label(i*step)}</span></div>`).join('')}
+      <span class="mean" style="left:${meanAt}%" aria-hidden="true"><span>Avg ${mean.toFixed(1)}</span></span>
+      ${bands.map((d,i) => `<a class="bin s${d.step}" href="${link({band:d.label})}" aria-label="Rated ${d.label}: ${d.count} movies, ${share(d.count)}">
+          <span class="bar" style="height:${100*d.count/top}%"><strong>${label(d.count)}</strong></span>
+          <span class="axis">${badge(d.short, d.step)}</span>
+          <span class="tip" style="--offset:${i<2?0:i>=bands.length-2?100:50}%"><b>Rated ${d.label}</b> · ${d.count} movies<br>${share(d.count)} of movies</span>
+        </a>`).join('')}
     </div>
   </article>`;
 }
 
-function openChart(key) {
-  const time = key === 'decade';
-  const data = time ? decades : bands;
-  openDialog(`<h2 id="dialog-title">${time ? 'Movies by decade' : 'Rating distribution'}</h2>
-    ${chart(key)}
-    <div class="breakdown"><div><b>${time?'Decade':'Rating'}</b><b>Movies</b><b>Share</b>${time?'<b>Avg. rating</b>':''}</div>
-    ${data.map(d => `<a href="${link({[key]:d.label})}"><span>${time ? d.label : `${badge(d.short, d.step)} <small>${d.label}</small>`}</span><span>${d.count}</span>
-      <span>${share(d.count)}</span>${time?`<span>${d.count ? rating(d.rating) : '—'}</span>`:''}</a>`).join('')}</div>`, 'wide');
-}
-
-function shelf(bottom) {
-  const films = bottom ? [...movies].sort((a,b) => a.rating - b.rating) : ranked;
-  return `<section class="shelf ${bottom?'low':''}">
-    <div class="section-head"><h2>${bottom?'Bottom':'Top'} 10</h2>
-      <a class="text-link" href="${link({sort:bottom?'low':'high'})}">All rankings</a>
-      <div class="pair">${control('chevron-left',`Previous ${bottom?'bottom':'top'} 10 movies`,'data-scroll="-1"')}
-      ${control('chevron-right',`Next ${bottom?'bottom':'top'} 10 movies`,'data-scroll="1"')}</div>
-    </div>
-    <div class="posters">${films.slice(0,10).map((m,i) =>
-      `<div class="tile-wrap"><button class="tile" data-film="${m.id}">
-        ${movieImage(m)}<span class="position">${bottom ? m.lowRank : m.rank}</span>
-        <strong>${esc(m.title)}</strong>
-        <span class="tile-sub">${m.year} <b>${rating(m.rating)}</b></span>
-      </button>${m.rating === 10 || m.favorite ? `<span class="tile-tags">${m.rating === 10 ? perfectTag() : ''}${m.favorite ? favTag() : ''}</span>` : ''}</div>`).join('')}</div>
-  </section>`;
+function openChart() {
+  openDialog(`<h2 id="dialog-title">Rating distribution</h2>
+    ${chart()}
+    <div class="breakdown"><div><b>Rating</b><b>Movies</b><b>Share</b></div>
+    ${bands.map(d => `<a href="${link({band:d.label})}"><span>${badge(d.short, d.step)} <small>${d.label}</small></span><span>${d.count}</span>
+      <span>${share(d.count)}</span></a>`).join('')}</div>`, 'wide');
 }
 
 function updateShelf(section) {
@@ -181,31 +167,124 @@ function updateShelf(section) {
   section.querySelector('[data-scroll="1"]').disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
 }
 
-// Movies can belong to several groups, so m[field] is a list.
+// Movies can belong to several groups, so m[field] is a list. `films` are the seen ones (best
+// first) and drive count and rating; `rest` are unseen (oldest first) and never count.
 function groups(field) {
   const map = new Map();
-  for (const m of movies) {
+  for (const m of everyone) {
     for (const label of m[field]) {
       if (!map.has(label)) map.set(label, []);
       map.get(label).push(m);
     }
   }
-  return Array.from(map, ([label, list]) => ({label, count:list.length, rating:avg(list),
-    films:list.sort((a,b) => b.rating - a.rating)}));
+  return Array.from(map, ([label, list]) => {
+    const films = list.filter(m => !m.unseen).sort((a,b) => b.rating - a.rating);
+    return {label, count:films.length, total:list.length, rating:films.length ? avg(films) : 0, films,
+      rest:list.filter(m => m.unseen).sort((a,b) => a.year - b.year)};
+  });
 }
+
+// Collections with at least one seen film: the ones the Collections page lists.
+const listedCollections = () => groups('collection').filter(d => d.count >= 1);
+// Started (one or two seen) with three or more films in all. Closest to done first.
+const unfinishedCollections = list => list.filter(d => d.total >= 3 && d.count >= 1 && d.count < 3)
+  .sort((a,b) => a.rest.length - b.rest.length || b.rating - a.rating);
+const byRating = (a,b) => b.rating - a.rating;
 
 const pills = list => list.map(label => `<span class="pill" style="--hue:${hues.get(label)}">${esc(label)}</span>`).join('');
 
+// The Overview previews each tab: Rankings (ratings chart, what's next, top and bottom 10),
+// Collections, Perfect Movies and Favorites, each with a link to the full page.
 function overview() {
+  const collections = listedCollections();
+  shownPosters = new Set();
   main.innerHTML = `${hero()}<div class="wrap dashboard">
-    <section class="grid">${chart('decade')}${chart('band')}</section>
-    ${shelf(false)}${shelf(true)}
+    <section class="grid lead-row">${chart()}${upNext()}</section>
+    <section class="grid boards">${rankPreview(false)}${rankPreview(true)}</section>
+    ${seriesShelf('Top collections', 'Highest average, three or more films.', collections.filter(d => d.count >= 3).sort(byRating),
+      10, seriesCard, `<a class="text-link" href="#collections">All ${collections.length} collections</a>`)}
+    <section class="grid">${perfectPreview()}${favoritesPreview()}</section>
   </div>`;
   bindShelves();
+  autoplay();
+}
+
+// A few unseen films (shown in Rankings with the toggle on), then a stacked card for the rest.
+function upNext() {
+  const all = link({unseen:1, sort:'low'}), shown = unseen.slice(0, 7);
+  return `<article class="panel up-next">
+    <div class="panel-header"><h2>Up next</h2><a class="text-link" href="${all}">See all ${unseen.length}</a></div>
+    <p class="note">Films I haven't seen yet.</p>
+    <div class="next-row">${shown.map(m => miniTile(m).replace('class="mini"', 'class="mini unseen"')).join('')}
+      ${unseen.length > shown.length ? `<a class="mini more" href="${all}" aria-label="See all ${unseen.length} unseen films">
+        <span class="mini-art"><span class="poster stack" aria-hidden="true">…</span></span><strong>+${unseen.length - shown.length} more</strong>
+        <span class="mini-sub"><small>Show unseen</small></span></a>` : ''}</div>
+  </article>`;
+}
+
+// A poster tile for the preview panels. `corner` is overlaid on the poster (a rank badge);
+// `side` sits beside the year (a rating).
+const miniTile = (m, corner = '', side = '') => `<button class="mini" data-film="${m.id}">
+  <span class="mini-art">${movieImage(m)}${corner}</span><strong>${esc(m.title)}</strong>
+  <span class="mini-sub"><small>${m.year}</small>${side}</span></button>`;
+
+// A panel whose posters page four at a time, with arrows when there are more than fit.
+// `auto` rails also page themselves (see autoplay).
+function previewRail({kind, title, href, more, note, films, empty, tile = m => miniTile(m), auto = true}) {
+  const paged = films.length > 4;
+  return `<article class="panel preview ${kind}-preview">
+    <div class="panel-header"><h2>${title}</h2><a class="text-link" href="${href}">${more ?? `See all ${films.length}`}</a>
+      ${paged ? `<div class="pair">${control('chevron-left','Previous page','data-scroll="-1"')}
+      ${control('chevron-right','Next page','data-scroll="1"')}</div>` : ''}</div>
+    <p class="note">${note}</p>
+    <div class="posters preview-row"${paged && auto ? ' data-auto' : ''}>${films.map(tile).join('') || `<p class="note">${empty}</p>`}</div>
+  </article>`;
+}
+
+const titleStar = step => `<svg class="title-star s${step}" viewBox="0 0 24 24" aria-hidden="true"><path d="${starPath}"/></svg>`;
+
+// Top and Bottom 10 as poster rails: rank on the poster, rating beside the year. No autoplay.
+function rankPreview(bottom) {
+  const films = (bottom ? [...movies].sort((a,b) => a.rating - b.rating) : ranked).slice(0, 10);
+  return previewRail({kind: bottom ? 'bottom' : 'top', title: `${titleStar(bottom ? 1 : 10)}${bottom ? 'Bottom' : 'Top'} 10`,
+    href: link({sort: bottom ? 'low' : 'high'}), more: 'All rankings', auto: false, films,
+    note: bottom ? "The ones I'd skip." : 'My highest rated movies.', empty: 'No movies yet.',
+    tile: m => miniTile(m, `<span class="mini-rank">${bottom ? m.lowRank : m.rank}</span>`, ratingInline(m.rating))});
+}
+
+const perfectPreview = () => previewRail({kind: 'perfect', title: `${laurel('left')}Perfect Movies${laurel('right')}`, href: '#perfect',
+  note: 'Movies I find no fault in.', films: ranked.filter(m => m.rating === 10), empty: 'No perfect 10s yet.'});
+
+// Favorites in a fresh random order each visit.
+const favoritesPreview = () => previewRail({kind: 'favorites', title: `${heart('title-heart')}Favorites`, href: '#favorites',
+  note: 'Good or bad, these movies rule.', empty: 'No favorites yet.',
+  films: movies.filter(m => m.favorite).map(m => [Math.random(), m]).sort((a,b) => a[0] - b[0]).map(([, m]) => m)});
+
+// Slides each auto rail along by one poster every few seconds: one comes in as one goes out.
+// At the end, the poster that has scrolled off the left moves to the back, so the rail loops
+// without rewinding. Hovering or focusing a rail pauses it; reduced motion turns it off.
+let autoTimer;
+function autoplay() {
+  clearInterval(autoTimer);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  autoTimer = setInterval(() => {
+    for (const rail of document.querySelectorAll('[data-auto]')) {
+      if (rail.closest('.preview').matches(':hover, :focus-within')) continue;
+      const step = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
+      if (rail.scrollWidth - rail.clientWidth - rail.scrollLeft < step - 2) {
+        // Keep the view still while moving the poster: measure a visible one before and after.
+        const anchor = rail.lastElementChild, x = anchor.offsetLeft - rail.scrollLeft;
+        rail.append(rail.firstElementChild);
+        rail.scrollLeft = anchor.offsetLeft - x;
+      }
+      rail.scrollBy({left: step, behavior: 'smooth'});
+    }
+  }, 3000);
 }
 
 function bindShelves() {
-  document.querySelectorAll('.shelf').forEach(section => {
+  document.querySelectorAll('.shelf, .preview').forEach(section => {
+    if (!section.querySelector('[data-scroll]')) return;
     section.querySelector('.posters').addEventListener('scroll', () => updateShelf(section));
     updateShelf(section);
   });
@@ -317,45 +396,65 @@ function seriesCard(d) {
   fan.forEach(m => shownPosters.add(m.id));
   const order = fan.length === 3 ? [1, 0, 2] : [0, 1]; // best film sits in front, in the middle
   const peak = d.films[0], low = d.films.at(-1);
-  return `<a class="series" href="${link({collection:d.label})}">
+  return `<a class="series" href="${link({collection:d.label, unseen:1})}">
     <span class="fan n${fan.length}">${order.map((i, k) => `<span class="leaf p${k}">${movieImage(fan[i])}</span>`).join('')}</span>
-    <span class="series-head"><span><strong>${esc(d.label)}</strong><small>${d.count} movies</small></span>${rating(d.rating)}</span>
+    <span class="series-head"><span><strong>${esc(d.label)}</strong><small>${d.count} movies${d.rest.length ? ` · ${d.rest.length} unseen` : ''}</small></span>${rating(d.rating)}</span>
     <span class="strip" aria-hidden="true" style="gap:${d.count > 60 ? 0 : d.count > 25 ? 1 : 2}px">${d.films.map(m => `<i class="s${ratingStep(m.rating)}"></i>`).join('')}</span>
     <span class="extremes"><span><small>Peak</small><span>${esc(peak.title)}</span>${ratingInline(peak.rating)}</span>
       <span><small>Low</small><span>${esc(low.title)}</span>${ratingInline(low.rating)}</span></span>
   </a>`;
 }
 
-function seriesShelf(title, note, list, limit = 10) {
+// A collection I've started but not finished: seen films first, then the unseen ones greyed
+// out. The strip shows one slice per film, with unseen slices empty.
+function unfinishedCard(d) {
+  const fan = [...d.films, ...d.rest].slice(0, 3);
+  const order = fan.length === 3 ? [1, 0, 2] : [0, 1];
+  const best = d.films[0], next = d.rest[0];
+  return `<a class="series unfinished" href="${link({collection:d.label, unseen:1})}">
+    <span class="fan n${fan.length}">${order.map((i, k) => `<span class="leaf p${k}${fan[i].unseen ? ' unseen' : ''}">${movieImage(fan[i])}</span>`).join('')}</span>
+    <span class="series-head"><span><strong>${esc(d.label)}</strong><small>${d.count} of ${d.total} seen</small></span>${rating(d.rating)}</span>
+    <span class="strip" aria-hidden="true" style="gap:2px">${d.films.map(m => `<i class="s${ratingStep(m.rating)}"></i>`).join('')}${d.rest.map(() => '<i class="empty"></i>').join('')}</span>
+    <span class="extremes"><span><small>Best</small><span>${esc(best.title)}</span>${ratingInline(best.rating)}</span>
+      <span><small>Next</small><span>${esc(next.title)}</span>${unratedInline()}</span></span>
+  </a>`;
+}
+
+function seriesShelf(title, note, list, limit = 10, card = seriesCard, more = '') {
+  if (!list.length) return '';
   return `<section class="shelf series-shelf">
-    <div class="section-head"><div><h2>${title}</h2><p>${note}</p></div>
+    <div class="section-head"><div><h2>${title}</h2><p>${note}</p></div>${more}
       <div class="pair">${control('chevron-left',`Previous: ${title}`,'data-scroll="-1"')}
       ${control('chevron-right',`Next: ${title}`,'data-scroll="1"')}</div></div>
-    <div class="posters series-rail">${list.slice(0, limit).map(seriesCard).join('')}</div>
+    <div class="posters series-rail">${list.slice(0, limit).map(card).join('')}</div>
   </section>`;
 }
 
 function collectionsPage() {
-  const all = groups('collection');
+  const listed = listedCollections();
+  // Ratings come from seen films only, so the usual rows need two or more of them.
+  const all = listed.filter(d => d.count >= 2);
   const of = kind => all.filter(d => kindOf(d.label) === kind);
   const series = of('series').filter(d => d.count >= 3);
-  const best = (a,b) => b.rating-a.rating;
+  const best = byRating;
   const spread = d => d.films[0].rating - d.films.at(-1).rating;
-  const byName = [...all].sort((a,b) => a.label.localeCompare(b.label));
+  const unfinished = unfinishedCollections(listed);
+  const byName = [...listed].sort((a,b) => a.label.localeCompare(b.label));
   shownPosters = new Set();
   main.innerHTML = `<div class="wrap page">${pageTitle('Collections',
-      `${all.length} studios, universes and series with two or more films. Select one to see every film in it.`)}
+      `${listed.length} studios, universes and series with two or more films. Select one to see every film in it.`)}
     ${seriesShelf('Franchises & universes', 'Big shared worlds that span several series, best first.', of('universe').sort(best), Infinity)}
     ${seriesShelf('Best series', 'Highest average, three or more films.', [...series].sort(best))}
     ${seriesShelf('Studios & labels', 'House styles and brand lines, best first.', of('label').sort(best), Infinity)}
     ${seriesShelf('All over the map', 'The biggest gap between the best and worst film.', all.filter(d => d.count >= 3).sort((a,b) => spread(b)-spread(a)))}
     ${seriesShelf('Ones to skip', 'Lowest average, three or more films.', [...series].sort((a,b) => a.rating-b.rating))}
-    <details class="panel all-groups"><summary><h2>All collections</h2><span>${all.length} · A–Z</span></summary>
+    ${seriesShelf('Unfinished collections', 'Three or more films, fewer than three seen. Closest to done first.', unfinished, Infinity, unfinishedCard)}
+    <details class="panel all-groups"><summary><h2>All collections</h2><span>${listed.length} · A–Z</span></summary>
       <input type="search" id="group-search" aria-label="Search collections" placeholder="Search collections…">
       <div id="groups"></div></details></div>`;
   const render = query => {
     $('#groups').innerHTML = byName.filter(d => normalize(d.label).includes(normalize(query))).map(d =>
-      `<a class="measure" href="${link({collection:d.label})}"><span>${esc(d.label)} <small>(${d.count}) · ${{label:'Studio', universe:'Universe', series:'Series'}[kindOf(d.label)]}</small></span>
+      `<a class="measure" href="${link({collection:d.label, unseen:1})}"><span>${esc(d.label)} <small>(${d.count}${d.rest.length ? ` + ${d.rest.length} unseen` : ''}) · ${{label:'Studio', universe:'Universe', series:'Series'}[kindOf(d.label)]}</small></span>
       <span class="track"><b style="width:${d.rating*10}%"></b></span><b>${ratingInline(d.rating)}</b></a>`).join('') || '<p>No matches.</p>';
   };
   render('');
@@ -363,8 +462,8 @@ function collectionsPage() {
   bindShelves();
 }
 
-function fieldOptions(field, selected) {
-  const values = once(movies.flatMap(m => m[field])).sort((a,b) => String(a).localeCompare(String(b),'en',{numeric:true}));
+function fieldOptions(field, selected, pool) {
+  const values = once(pool.flatMap(m => m[field])).sort((a,b) => String(a).localeCompare(String(b),'en',{numeric:true}));
   return select(field, [['', 'All ' + ({genre:'genres',director:'directors',collection:'collections',decade:'decades',band:'ratings',format:'formats'})[field]],
     ...values.map(v => [v,field==='band'?v + ' ★':v])], selected, names[field]);
 }
@@ -372,16 +471,23 @@ function fieldOptions(field, selected) {
 function rankings(params) {
   const fields = ['genre','director','collection','decade','band','format'];
   const filters = [...params].filter(([k]) => Object.hasOwn(names,k));
-  let list = movies.filter(m => filters.every(([key,value]) => [m[key]].flat().includes(value)));
+  // Unseen films only appear with the toggle on (collection links turn it on).
+  const showUnseen = params.get('unseen') === '1';
+  const pool = showUnseen ? everyone : movies;
+  let list = pool.filter(m => filters.every(([key,value]) => [m[key]].flat().includes(value)));
   const sort = params.get('sort') || 'high';
-  const sorts = {low:(a,b)=>a.rating-b.rating,
+  // Unseen films count as the lowest rating. Among themselves they keep the list's order,
+  // which runs from most to least likely to be watched next.
+  const sorts = {low:(a,b)=>sortValue(a)-sortValue(b),
     title:(a,b)=>a.title.localeCompare(b.title), newest:(a,b)=>b.year-a.year, oldest:(a,b)=>a.year-b.year};
-  list.sort(Object.hasOwn(sorts,sort) ? sorts[sort] : (a,b)=>b.rating-a.rating);
+  list.sort(Object.hasOwn(sorts,sort) ? sorts[sort] : (a,b)=>sortValue(b)-sortValue(a));
   const extra = filters.filter(([k]) => !fields.includes(k));
+  const unseenCount = list.filter(m => m.unseen).length, seenCount = list.length - unseenCount;
   main.innerHTML = `<div class="wrap page">${pageTitle('Movie rankings', `Browse the collection or select a movie for its full details.`)}
-    <div class="filters">${fields.map(k => fieldOptions(k, params.get(k))).join('')}
+    <div class="filters">${fields.map(k => fieldOptions(k, params.get(k), pool)).join('')}
+    <button class="toggle" data-unseen-toggle aria-pressed="${showUnseen}"><i aria-hidden="true"></i>Show unseen</button>
     ${select('sort',[['high','Highest rated'],['low','Lowest rated'],['newest','Newest first'],['oldest','Oldest first'],['title','Title A–Z']],sort,'Sort movies')}</div>
-    <div class="results-info"><b>${list.length} movie${list.length===1?'':'s'}</b>
+    <div class="results-info"><b>${seenCount} movie${seenCount===1?'':'s'}${showUnseen ? ` · ${unseenCount} unseen` : ''}</b>
       ${extra.map(([k,v]) => `<span>${names[k]}: ${esc(v)}</span>`).join('')}
       ${filters.length?'<a class="text-link" href="#rankings">Clear filters ×</a>':''}</div>
     <div class="panel results"><div class="result head"><span>Rank</span><span>Movie</span><span>Director</span><span>Genre</span><span>Collections</span><span>Rating</span></div>
@@ -390,10 +496,10 @@ function rankings(params) {
   function more() {
     $('#rows').insertAdjacentHTML('beforeend', list.slice(shown,shown+40).map(m =>
       // The title button's hit area covers the whole row, so the Perfect Movie link can sit beside it.
-      `<div class="result"><span>${m.rank}</span>
+      `<div class="result${m.unseen ? ' unseen' : ''}"><span>${m.unseen ? '–' : m.rank}</span>
       <span>${movieImage(m)}<span class="title-stack"><span class="title-line"><button class="open" data-film="${m.id}"><strong>${esc(m.title)}<small>${m.year}</small></strong></button>${m.favorite ? favTag() : ''}</span>${m.rating === 10 ? perfectTag() : ''}</span></span>
       <span>${esc(m.director)}</span><span>${esc(m.genre)}</span><span class="pills">${pills(m.collection)}</span>
-      <b>${rating(m.rating)}</b></div>`).join(''));
+      <b>${score(m)}</b></div>`).join(''));
     shown += 40;
     $('#more').innerHTML = shown < list.length ? '<button class="outline">Show more movies</button>' : '';
     if (!list.length) $('#rows').innerHTML = '<p>No matching movies. Try clearing a filter.</p>';
@@ -411,12 +517,14 @@ function openDialog(html, type) {
 
 function details(m) {
   openDialog(`<div class="details">${movieImage(m)}<div>
-    <div class="rank">Rank #${m.rank}${m.rating === 10 ? perfectTag() : ''}${m.favorite ? favTag(true) : ''}</div>
+    <div class="rank">${m.unseen ? 'Not seen yet' : `Rank #${m.rank}`}${m.rating === 10 ? perfectTag() : ''}${m.favorite ? favTag(true) : ''}</div>
     <h2 id="dialog-title">${esc(m.title)}</h2>
     <p>${m.year} · ${m.format}</p>
-    <div class="scores"><b>${rating(m.rating)}<small>/ 10</small></b></div>
+    <div class="scores"><b>${score(m)}<small>${m.unseen ? 'Unrated' : '/ 10'}</small></b></div>
     <dl>${['director','lead','genre','studio','collection'].filter(k => m[k]?.length).map(k =>
-      `<dt>${names[k]}${m[k].length > 1 && Array.isArray(m[k]) ? 's' : ''}</dt><dd>${[m[k]].flat().map(v => `<a href="${link({[k]:v})}">${esc(v)}</a>`).join(', ')}</dd>`).join('')}</dl>
+      // Collection links (and every link from an unseen film) include unseen films.
+      `<dt>${names[k]}${m[k].length > 1 && Array.isArray(m[k]) ? 's' : ''}</dt><dd>${[m[k]].flat().map(v =>
+        `<a href="${link({[k]:v, ...(m.unseen || k === 'collection' ? {unseen:1} : {})})}">${esc(v)}</a>`).join(', ')}</dd>`).join('')}</dl>
     </div></div>`, 'detail');
 }
 
@@ -426,11 +534,12 @@ function search() {
     <div id="matches"></div>`, 'finder');
   function find() {
     const query = normalize($('#query').value);
-    const matches = ranked.filter(m => m.search.includes(query));
+    // Seen films first, then unseen ones, with title matches ahead of other matches.
+    const matches = (query ? [...ranked, ...unseen] : ranked).filter(m => m.search.includes(query));
     matches.sort((a,b) => Number(normalize(b.title).includes(query))-Number(normalize(a.title).includes(query)));
     $('#matches').innerHTML = `<p>${query?`${matches.length} matches`:'Top rated'}</p>` +
-      matches.slice(0,query?100:6).map(m => `<button data-film="${m.id}">${movieImage(m)}
-        <span>${esc(m.title)}<small>${m.year} · ${esc(m.director)}</small></span><b>${rating(m.rating)}</b></button>`).join('');
+      matches.slice(0,query?100:6).map(m => `<button data-film="${m.id}"${m.unseen ? ' class="unseen"' : ''}>${movieImage(m)}
+        <span>${esc(m.title)}<small>${m.year} · ${esc(m.director)}${m.unseen ? ' · Not seen yet' : ''}</small></span><b>${score(m)}</b></button>`).join('');
   }
   $('#query').focus();
   $('#query').oninput = find;
@@ -440,6 +549,7 @@ function search() {
 
 function route() {
   dialog.close();
+  clearInterval(autoTimer);
   const [page, query] = location.hash.slice(1).split('?');
   const name = page === 'franchises' ? 'collections' : page; // old links
   const active = [...document.querySelectorAll('nav a')].find(a => a.hash === '#'+name) || $('nav a');
@@ -457,7 +567,7 @@ function route() {
 
 function listen() {
   window.addEventListener('hashchange', route);
-  window.addEventListener('resize', () => document.querySelectorAll('.shelf').forEach(updateShelf));
+  window.addEventListener('resize', () => document.querySelectorAll('.shelf, .preview').forEach(s => s.querySelector('[data-scroll]') && updateShelf(s)));
   $('#open-search').onclick = search;
   document.addEventListener('keydown', e => {
     if (e.key==='/' && !dialog.open && !e.target.matches('input,select')) {
@@ -474,21 +584,26 @@ function listen() {
     if (!target) return;
     const d = target.dataset;
     if (target.tagName === 'A' || 'close' in d) dialog.close();
-    if (d.film) details(movies[d.film]);
-    if (d.expand) openChart(d.expand);
+    if (d.film) details(everyone[d.film]);
+    if ('unseenToggle' in d) {
+      const params = new URLSearchParams(location.hash.split('?')[1]);
+      if (params.get('unseen') === '1') params.delete('unseen'); else params.set('unseen', '1');
+      location.hash = link(params);
+    }
+    if ('expand' in d) openChart();
     if (d.slide) {
       slide = (slide + Number(d.slide) + heroSlides.length) % heroSlides.length;
       $('.hero').outerHTML = hero();
       $(`[data-slide="${d.slide}"]`).focus({preventScroll:true});
     }
     if (d.scroll) {
-      const rail = target.closest('.shelf').querySelector('.posters');
+      const rail = target.closest('.shelf, .preview').querySelector('.posters');
       rail.scrollBy({left:Number(d.scroll)*rail.clientWidth,
         behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
     }
     if (d.pct) {
       percent = d.pct === '1';
-      document.querySelectorAll('.chart.band').forEach(c => {c.outerHTML = chart('band');});
+      document.querySelectorAll('.chart').forEach(c => {c.outerHTML = chart();});
       $(`${dialog.open?'dialog':'main'} [data-pct="${d.pct}"]`).focus({preventScroll:true});
     }
   });

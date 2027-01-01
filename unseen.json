@@ -1,0 +1,5024 @@
+[
+ {
+  "title": "The Lord of the Rings: The Two Towers",
+  "year": 2002,
+  "director": "Peter Jackson",
+  "lead": "Elijah Wood",
+  "genre": "Fantasy",
+  "collections": [
+   "Lord of the Rings"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Lord of the Rings: The Return of the King",
+  "year": 2003,
+  "director": "Peter Jackson",
+  "lead": "Elijah Wood",
+  "genre": "Fantasy",
+  "collections": [
+   "Lord of the Rings"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Top Gun: Maverick",
+  "year": 2022,
+  "director": "Joseph Kosinski",
+  "lead": "Tom Cruise",
+  "genre": "Action",
+  "collections": [
+   "Top Gun"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Blade Runner 2049",
+  "year": 2017,
+  "director": "Denis Villeneuve",
+  "lead": "Harrison Ford",
+  "genre": "Sci-fi",
+  "collections": [
+   "Blade Runner"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Aliens",
+  "year": 1986,
+  "director": "James Cameron",
+  "lead": "Sigourney Weaver",
+  "genre": "Sci-fi",
+  "collections": [
+   "Alien"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Toy Story 5",
+  "year": 2026,
+  "director": "McKenna Harris",
+  "lead": "Tom Hanks",
+  "genre": "Family Comedy",
+  "collections": [
+   "Pixar",
+   "Toy Story"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Avatar: The Way of Water",
+  "year": 2022,
+  "director": "James Cameron",
+  "lead": "Sam Worthington",
+  "genre": "Sci-fi",
+  "collections": [
+   "Avatar"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Zootopia 2",
+  "year": 2025,
+  "director": "Jared Bush",
+  "lead": "Ginnifer Goodwin",
+  "genre": "Family Comedy",
+  "collections": [
+   "Disney Animation",
+   "Zootopia"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Moana 2",
+  "year": 2024,
+  "director": "David G. Derrick Jr.",
+  "lead": "Auli&apos;i Cravalho",
+  "genre": "Adventure",
+  "collections": [
+   "Disney Animation",
+   "Disney Princess",
+   "Moana"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Avatar: Fire and Ash",
+  "year": 2025,
+  "director": "James Cameron",
+  "lead": "Sam Worthington",
+  "genre": "Sci-fi",
+  "collections": [
+   "Avatar"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Mission: Impossible III",
+  "year": 2006,
+  "director": "J.J. Abrams",
+  "lead": "Tom Cruise",
+  "genre": "Spy",
+  "collections": [
+   "Mission Impossible"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Mission: Impossible - Ghost Protocol",
+  "year": 2011,
+  "director": "Brad Bird",
+  "lead": "Tom Cruise",
+  "genre": "Spy",
+  "collections": [
+   "Mission Impossible"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Mission: Impossible - Rogue Nation",
+  "year": 2015,
+  "director": "Christopher McQuarrie",
+  "lead": "Tom Cruise",
+  "genre": "Spy",
+  "collections": [
+   "Mission Impossible"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Mission: Impossible - Fallout",
+  "year": 2018,
+  "director": "Christopher McQuarrie",
+  "lead": "Tom Cruise",
+  "genre": "Spy",
+  "collections": [
+   "Mission Impossible"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Mission: Impossible - Dead Reckoning Part One",
+  "year": 2023,
+  "director": "Christopher McQuarrie",
+  "lead": "Tom Cruise",
+  "genre": "Spy",
+  "collections": [
+   "Mission Impossible"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Mission: Impossible - The Final Reckoning",
+  "year": 2025,
+  "director": "Christopher McQuarrie",
+  "lead": "Tom Cruise",
+  "genre": "Spy",
+  "collections": [
+   "Mission Impossible"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Pirates of the Caribbean: At World's End",
+  "year": 2007,
+  "director": "Gore Verbinski",
+  "lead": "Johnny Depp",
+  "genre": "Adventure",
+  "collections": [
+   "Pirates of the Caribbean"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Pirates of the Caribbean: On Stranger Tides",
+  "year": 2011,
+  "director": "Rob Marshall",
+  "lead": "Johnny Depp",
+  "genre": "Adventure",
+  "collections": [
+   "Pirates of the Caribbean"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Pirates of the Caribbean: Dead Men Tell No Tales",
+  "year": 2017,
+  "director": "Joachim Rønning",
+  "lead": "Johnny Depp",
+  "genre": "Adventure",
+  "collections": [
+   "Pirates of the Caribbean"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Matrix Revolutions",
+  "year": 2003,
+  "director": "The Wachowskis",
+  "lead": "Keanu Reeves",
+  "genre": "Sci-fi",
+  "collections": [
+   "The Matrix"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Matrix Resurrections",
+  "year": 2021,
+  "director": "The Wachowskis",
+  "lead": "Keanu Reeves",
+  "genre": "Sci-fi",
+  "collections": [
+   "The Matrix"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Hobbit: An Unexpected Journey",
+  "year": 2012,
+  "director": "Peter Jackson",
+  "lead": "Martin Freeman",
+  "genre": "Fantasy",
+  "collections": [
+   "The Hobbit"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Hobbit: The Desolation of Smaug",
+  "year": 2013,
+  "director": "Peter Jackson",
+  "lead": "Ian McKellen",
+  "genre": "Fantasy",
+  "collections": [
+   "The Hobbit"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Hobbit: The Battle of the Five Armies",
+  "year": 2014,
+  "director": "Peter Jackson",
+  "lead": "Ian McKellen",
+  "genre": "Fantasy",
+  "collections": [
+   "The Hobbit"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Kung Fu Panda 4",
+  "year": 2024,
+  "director": "Mike Mitchell",
+  "lead": "Jack Black",
+  "genre": "Action",
+  "collections": [
+   "DreamWorks Animation",
+   "Kung Fu Panda"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Despicable Me 3",
+  "year": 2017,
+  "director": "Kyle Balda",
+  "lead": "Steve Carell",
+  "genre": "Family Comedy",
+  "collections": [
+   "Illumination",
+   "Despicable Me"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Despicable Me 4",
+  "year": 2024,
+  "director": "Patrick Delage",
+  "lead": "Steve Carell",
+  "genre": "Family Comedy",
+  "collections": [
+   "Illumination",
+   "Despicable Me"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Minions",
+  "year": 2015,
+  "director": "Kyle Balda",
+  "lead": "Sandra Bullock",
+  "genre": "Family Comedy",
+  "collections": [
+   "Illumination",
+   "Despicable Me"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Minions: The Rise of Gru",
+  "year": 2022,
+  "director": "Brad Ableson",
+  "lead": "Steve Carell",
+  "genre": "Family Comedy",
+  "collections": [
+   "Illumination",
+   "Despicable Me"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Lightyear",
+  "year": 2022,
+  "director": "Angus MacLane",
+  "lead": "Chris Evans",
+  "genre": "Sci-fi",
+  "collections": [
+   "Pixar",
+   "Toy Story"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Elio",
+  "year": 2025,
+  "director": "Adrian Molina",
+  "lead": "Yonas Kibreab",
+  "genre": "Sci-fi",
+  "collections": [
+   "Pixar"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Wish",
+  "year": 2023,
+  "director": "Chris Buck",
+  "lead": "Ariana DeBose",
+  "genre": "Musical",
+  "collections": [
+   "Disney Animation"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Strange World",
+  "year": 2022,
+  "director": "Don Hall",
+  "lead": "Jake Gyllenhaal",
+  "genre": "Adventure",
+  "collections": [
+   "Disney Animation"
+  ],
+  "animated": true
+ },
+ {
+  "title": "The Batman",
+  "year": 2022,
+  "director": "Matt Reeves",
+  "lead": "Robert Pattinson",
+  "genre": "Superhero",
+  "collections": [
+   "DC",
+   "Batman"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Batman v Superman: Dawn of Justice",
+  "year": 2016,
+  "director": "Zack Snyder",
+  "lead": "Ben Affleck",
+  "genre": "Superhero",
+  "collections": [
+   "DC",
+   "DCEU",
+   "Batman",
+   "Superman"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Justice League",
+  "year": 2017,
+  "director": "Zack Snyder",
+  "lead": "Ben Affleck",
+  "genre": "Superhero",
+  "collections": [
+   "DC",
+   "DCEU",
+   "Batman",
+   "Superman"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Zack Snyder's Justice League",
+  "year": 2021,
+  "director": "Zack Snyder",
+  "lead": "Henry Cavill",
+  "genre": "Superhero",
+  "collections": [
+   "DC",
+   "DCEU",
+   "Batman",
+   "Superman"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Aquaman",
+  "year": 2018,
+  "director": "James Wan",
+  "lead": "Jason Momoa",
+  "genre": "Superhero",
+  "collections": [
+   "DC",
+   "DCEU",
+   "Aquaman"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Aquaman and the Lost Kingdom",
+  "year": 2023,
+  "director": "James Wan",
+  "lead": "Jason Momoa",
+  "genre": "Superhero",
+  "collections": [
+   "DC",
+   "DCEU",
+   "Aquaman"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Wonder Woman 1984",
+  "year": 2020,
+  "director": "Patty Jenkins",
+  "lead": "Gal Gadot",
+  "genre": "Superhero",
+  "collections": [
+   "DC",
+   "DCEU",
+   "Wonder Woman"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Suicide Squad",
+  "year": 2021,
+  "director": "James Gunn",
+  "lead": "Margot Robbie",
+  "genre": "Superhero",
+  "collections": [
+   "DC",
+   "DCEU",
+   "Suicide Squad"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Birds of Prey and the Fantabulous Emancipation of One Harley Quinn",
+  "year": 2020,
+  "director": "Cathy Yan",
+  "lead": "Margot Robbie",
+  "genre": "Superhero",
+  "collections": [
+   "DC",
+   "DCEU"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Shazam! Fury of the Gods",
+  "year": 2023,
+  "director": "David F. Sandberg",
+  "lead": "Zachary Levi",
+  "genre": "Superhero",
+  "collections": [
+   "DC",
+   "DCEU",
+   "Shazam!"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Black Adam",
+  "year": 2022,
+  "director": "Jaume Collet-Serra",
+  "lead": "Dwayne Johnson",
+  "genre": "Superhero",
+  "collections": [
+   "DC",
+   "DCEU"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Flash",
+  "year": 2023,
+  "director": "Andy Muschietti",
+  "lead": "Ezra Miller",
+  "genre": "Superhero",
+  "collections": [
+   "DC",
+   "DCEU"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Blue Beetle",
+  "year": 2023,
+  "director": "Ángel Manuel Soto",
+  "lead": "Xolo Maridueña",
+  "genre": "Superhero",
+  "collections": [
+   "DC",
+   "DCEU"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Supergirl",
+  "year": 2026,
+  "director": "Craig Gillespie",
+  "lead": "Milly Alcock",
+  "genre": "Superhero",
+  "collections": [
+   "DC",
+   "Superman"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Joker: Folie à Deux",
+  "year": 2024,
+  "director": "Todd Phillips",
+  "lead": "Joaquin Phoenix",
+  "genre": "Superhero",
+  "collections": [
+   "DC",
+   "Batman"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Lego Batman Movie",
+  "year": 2017,
+  "director": "Chris McKay",
+  "lead": "Will Arnett",
+  "genre": "Superhero",
+  "collections": [
+   "DC",
+   "Batman",
+   "Lego Movie"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Venom: The Last Dance",
+  "year": 2024,
+  "director": "Kelly Marcel",
+  "lead": "Tom Hardy",
+  "genre": "Superhero",
+  "collections": [
+   "Sony Spider-Man Universe"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Kraven the Hunter",
+  "year": 2024,
+  "director": "J.C. Chandor",
+  "lead": "Aaron Taylor-Johnson",
+  "genre": "Superhero",
+  "collections": [
+   "Sony Spider-Man Universe"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Solo: A Star Wars Story",
+  "year": 2018,
+  "director": "Ron Howard",
+  "lead": "Alden Ehrenreich",
+  "genre": "Sci-fi",
+  "collections": [
+   "Star Wars"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Mandalorian and Grogu",
+  "year": 2026,
+  "director": "Jon Favreau",
+  "lead": "Pedro Pascal",
+  "genre": "Sci-fi",
+  "collections": [
+   "Star Wars"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Gladiator II",
+  "year": 2024,
+  "director": "Ridley Scott",
+  "lead": "Paul Mescal",
+  "genre": "Action",
+  "collections": [
+   "Gladiator"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Indiana Jones and the Dial of Destiny",
+  "year": 2023,
+  "director": "James Mangold",
+  "lead": "Harrison Ford",
+  "genre": "Adventure",
+  "collections": [
+   "Indiana Jones"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Jurassic World: Rebirth",
+  "year": 2025,
+  "director": "Gareth Edwards",
+  "lead": "Scarlett Johansson",
+  "genre": "Action",
+  "collections": [
+   "Jurassic Park"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Lost World: Jurassic Park",
+  "year": 1997,
+  "director": "Steven Spielberg",
+  "lead": "Jeff Goldblum",
+  "genre": "Action",
+  "collections": [
+   "Jurassic Park"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Jurassic Park III",
+  "year": 2001,
+  "director": "Joe Johnston",
+  "lead": "Sam Neill",
+  "genre": "Action",
+  "collections": [
+   "Jurassic Park"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Fantastic Beasts: The Secrets of Dumbledore",
+  "year": 2022,
+  "director": "David Yates",
+  "lead": "Eddie Redmayne",
+  "genre": "Fantasy",
+  "collections": [
+   "Wizarding World",
+   "Fantastic Beasts"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Hunger Games: The Ballad of Songbirds & Snakes",
+  "year": 2023,
+  "director": "Francis Lawrence",
+  "lead": "Rachel Zegler",
+  "genre": "Dystopian",
+  "collections": [
+   "Hunger Games"
+  ],
+  "animated": false
+ },
+ {
+  "title": "How to Train Your Dragon",
+  "year": 2025,
+  "director": "Dean DeBlois",
+  "lead": "Mason Thames",
+  "genre": "Fantasy",
+  "collections": [
+   "How to Train Your Dragon"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Lego Movie 2: The Second Part",
+  "year": 2019,
+  "director": "Mike Mitchell",
+  "lead": "Chris Pratt",
+  "genre": "Family Comedy",
+  "collections": [
+   "Lego Movie"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Ghostbusters: Afterlife",
+  "year": 2021,
+  "director": "Jason Reitman",
+  "lead": "Carrie Coon",
+  "genre": "Comedy",
+  "collections": [
+   "Ghostbusters"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Ghostbusters: Frozen Empire",
+  "year": 2024,
+  "director": "Gil Kenan",
+  "lead": "Paul Rudd",
+  "genre": "Comedy",
+  "collections": [
+   "Ghostbusters"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Beetlejuice Beetlejuice",
+  "year": 2024,
+  "director": "Tim Burton",
+  "lead": "Michael Keaton",
+  "genre": "Horror",
+  "collections": [
+   "Beetlejuice"
+  ],
+  "animated": false
+ },
+ {
+  "title": "National Treasure: Book of Secrets",
+  "year": 2007,
+  "director": "Jon Turteltaub",
+  "lead": "Nicolas Cage",
+  "genre": "Adventure",
+  "collections": [
+   "National Treasure"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Hangover Part II",
+  "year": 2011,
+  "director": "Todd Phillips",
+  "lead": "Bradley Cooper",
+  "genre": "Comedy",
+  "collections": [
+   "The Hangover"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Hangover Part III",
+  "year": 2013,
+  "director": "Todd Phillips",
+  "lead": "Bradley Cooper",
+  "genre": "Comedy",
+  "collections": [
+   "The Hangover"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Meet the Fockers",
+  "year": 2004,
+  "director": "Jay Roach",
+  "lead": "Ben Stiller",
+  "genre": "Comedy",
+  "collections": [
+   "Meet the Parents"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Little Fockers",
+  "year": 2010,
+  "director": "Paul Weitz",
+  "lead": "Ben Stiller",
+  "genre": "Comedy",
+  "collections": [
+   "Meet the Parents"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Men in Black II",
+  "year": 2002,
+  "director": "Barry Sonnenfeld",
+  "lead": "Tommy Lee Jones",
+  "genre": "Sci-fi",
+  "collections": [
+   "Men in Black"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Men in Black 3",
+  "year": 2012,
+  "director": "Barry Sonnenfeld",
+  "lead": "Will Smith",
+  "genre": "Sci-fi",
+  "collections": [
+   "Men in Black"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Kingsman: The Golden Circle",
+  "year": 2017,
+  "director": "Matthew Vaughn",
+  "lead": "Taron Egerton",
+  "genre": "Spy",
+  "collections": [
+   "Kingsman"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The King's Man",
+  "year": 2021,
+  "director": "Matthew Vaughn",
+  "lead": "Ralph Fiennes",
+  "genre": "Spy",
+  "collections": [
+   "Kingsman"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Now You See Me: Now You Don't",
+  "year": 2025,
+  "director": "Ruben Fleischer",
+  "lead": "Jesse Eisenberg",
+  "genre": "Heist",
+  "collections": [
+   "Now You See Me"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Zombieland: Double Tap",
+  "year": 2019,
+  "director": "Ruben Fleischer",
+  "lead": "Woody Harrelson",
+  "genre": "Comedy",
+  "collections": [
+   "Zombieland"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Happy Gilmore 2",
+  "year": 2025,
+  "director": "Kyle Newacheck",
+  "lead": "Adam Sandler",
+  "genre": "Comedy",
+  "collections": [
+   "Happy Gilmore"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Freakier Friday",
+  "year": 2025,
+  "director": "Nisha Ganatra",
+  "lead": "Jamie Lee Curtis",
+  "genre": "Family Comedy",
+  "collections": [
+   "Freaky Friday"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Murder Mystery 2",
+  "year": 2023,
+  "director": "Jeremy Garelick",
+  "lead": "Adam Sandler",
+  "genre": "Comedy",
+  "collections": [
+   "Murder Mystery"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Enola Holmes 2",
+  "year": 2022,
+  "director": "Harry Bradbeer",
+  "lead": "Millie Bobby Brown",
+  "genre": "Mystery",
+  "collections": [
+   "Sherlock Holmes"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Death on the Nile",
+  "year": 2022,
+  "director": "Kenneth Branagh",
+  "lead": "Tom Bateman",
+  "genre": "Mystery",
+  "collections": [
+   "Hercule Poirot"
+  ],
+  "animated": false
+ },
+ {
+  "title": "A Haunting in Venice",
+  "year": 2023,
+  "director": "Kenneth Branagh",
+  "lead": "Kenneth Branagh",
+  "genre": "Mystery",
+  "collections": [
+   "Hercule Poirot"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Pitch Perfect 3",
+  "year": 2017,
+  "director": "Trish Sie",
+  "lead": "Anna Kendrick",
+  "genre": "Comedy",
+  "collections": [
+   "Pitch Perfect"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Daddy's Home 2",
+  "year": 2017,
+  "director": "Sean Anders",
+  "lead": "Will Ferrell",
+  "genre": "Comedy",
+  "collections": [
+   "Daddy's Home"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Princess Diaries",
+  "year": 2001,
+  "director": "Garry Marshall",
+  "lead": "Julie Andrews",
+  "genre": "Family Comedy",
+  "collections": [
+   "Princess Diaries"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Star Trek",
+  "year": 2009,
+  "director": "J.J. Abrams",
+  "lead": "Chris Pine",
+  "genre": "Sci-fi",
+  "collections": [
+   "Star Trek"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Star Trek Into Darkness",
+  "year": 2013,
+  "director": "J.J. Abrams",
+  "lead": "Chris Pine",
+  "genre": "Sci-fi",
+  "collections": [
+   "Star Trek"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Planet of the Apes",
+  "year": 1968,
+  "director": "Franklin J. Schaffner",
+  "lead": "Charlton Heston",
+  "genre": "Sci-fi",
+  "collections": [
+   "Planet of the Apes"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Alien: Romulus",
+  "year": 2024,
+  "director": "Fede Alvarez",
+  "lead": "Cailee Spaeny",
+  "genre": "Horror",
+  "collections": [
+   "Alien"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Tron: Ares",
+  "year": 2025,
+  "director": "Joachim Rønning",
+  "lead": "Jared Leto",
+  "genre": "Sci-fi",
+  "collections": [
+   "Tron"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Transformers One",
+  "year": 2024,
+  "director": "Josh Cooley",
+  "lead": "Chris Hemsworth",
+  "genre": "Action",
+  "collections": [
+   "Transformers"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Bumblebee",
+  "year": 2018,
+  "director": "Travis Knight",
+  "lead": "Hailee Steinfeld",
+  "genre": "Action",
+  "collections": [
+   "Transformers"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Creed",
+  "year": 2015,
+  "director": "Ryan Coogler",
+  "lead": "Michael B. Jordan",
+  "genre": "Sports",
+  "collections": [
+   "Rocky"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Rocky II",
+  "year": 1979,
+  "director": "Sylvester Stallone",
+  "lead": "Sylvester Stallone",
+  "genre": "Sports",
+  "collections": [
+   "Rocky"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Rocky III",
+  "year": 1982,
+  "director": "Sylvester Stallone",
+  "lead": "Sylvester Stallone",
+  "genre": "Sports",
+  "collections": [
+   "Rocky"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Rocky IV",
+  "year": 1985,
+  "director": "Sylvester Stallone",
+  "lead": "Sylvester Stallone",
+  "genre": "Sports",
+  "collections": [
+   "Rocky"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Karate Kid Part II",
+  "year": 1986,
+  "director": "John G. Avildsen",
+  "lead": "Pat Morita",
+  "genre": "Sports",
+  "collections": [
+   "Karate Kid"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Karate Kid: Legends",
+  "year": 2025,
+  "director": "Jonathan Entwistle",
+  "lead": "Jackie Chan",
+  "genre": "Sports",
+  "collections": [
+   "Karate Kid"
+  ],
+  "animated": false
+ },
+ {
+  "title": "D2: The Mighty Ducks",
+  "year": 1994,
+  "director": "Sam Weisman",
+  "lead": "Emilio Estevez",
+  "genre": "Sports",
+  "collections": [
+   "Mighty Ducks"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Jumanji",
+  "year": 1995,
+  "director": "Joe Johnston",
+  "lead": "Robin Williams",
+  "genre": "Adventure",
+  "collections": [
+   "Jumanji"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Jumanji: Welcome to the Jungle",
+  "year": 2017,
+  "director": "Jake Kasdan",
+  "lead": "Dwayne Johnson",
+  "genre": "Adventure",
+  "collections": [
+   "Jumanji"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Jumanji: The Next Level",
+  "year": 2019,
+  "director": "Jake Kasdan",
+  "lead": "Dwayne Johnson",
+  "genre": "Adventure",
+  "collections": [
+   "Jumanji"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Sonic the Hedgehog",
+  "year": 2020,
+  "director": "Jeff Fowler",
+  "lead": "Ben Schwartz",
+  "genre": "Family Comedy",
+  "collections": [
+   "Sonic"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Sonic the Hedgehog 2",
+  "year": 2022,
+  "director": "Jeff Fowler",
+  "lead": "James Marsden",
+  "genre": "Family Comedy",
+  "collections": [
+   "Sonic"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Sonic the Hedgehog 3",
+  "year": 2024,
+  "director": "Jeff Fowler",
+  "lead": "Jim Carrey",
+  "genre": "Family Comedy",
+  "collections": [
+   "Sonic"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Paddington",
+  "year": 2014,
+  "director": "Paul King",
+  "lead": "Hugh Bonneville",
+  "genre": "Family Comedy",
+  "collections": [
+   "Paddington"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Paddington 2",
+  "year": 2017,
+  "director": "Paul King",
+  "lead": "Ben Whishaw",
+  "genre": "Family Comedy",
+  "collections": [
+   "Paddington"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Paddington in Peru",
+  "year": 2024,
+  "director": "Dougal Wilson",
+  "lead": "Hugh Bonneville",
+  "genre": "Family Comedy",
+  "collections": [
+   "Paddington"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Wonka",
+  "year": 2023,
+  "director": "Paul King",
+  "lead": "Timothée Chalamet",
+  "genre": "Musical",
+  "collections": [
+   "Willy Wonka"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Mufasa: The Lion King",
+  "year": 2024,
+  "director": "Barry Jenkins",
+  "lead": "Aaron Pierre",
+  "genre": "Musical",
+  "collections": [
+   "Disney Live Action",
+   "The Lion King"
+  ],
+  "animated": true
+ },
+ {
+  "title": "The Little Mermaid",
+  "year": 2023,
+  "director": "Rob Marshall",
+  "lead": "Halle Bailey",
+  "genre": "Musical",
+  "collections": [
+   "Disney Live Action"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Snow White",
+  "year": 2025,
+  "director": "Marc Webb",
+  "lead": "Rachel Zegler",
+  "genre": "Musical",
+  "collections": [
+   "Disney Live Action"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Sing",
+  "year": 2016,
+  "director": "Garth Jennings",
+  "lead": "Matthew McConaughey",
+  "genre": "Musical",
+  "collections": [
+   "Illumination",
+   "Sing"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Sing 2",
+  "year": 2021,
+  "director": "Garth Jennings",
+  "lead": "Matthew McConaughey",
+  "genre": "Musical",
+  "collections": [
+   "Illumination",
+   "Sing"
+  ],
+  "animated": true
+ },
+ {
+  "title": "The Secret Life of Pets 2",
+  "year": 2019,
+  "director": "Jonathan del Val",
+  "lead": "Patton Oswalt",
+  "genre": "Family Comedy",
+  "collections": [
+   "Illumination",
+   "Secret Life of Pets"
+  ],
+  "animated": true
+ },
+ {
+  "title": "The Grinch",
+  "year": 2018,
+  "director": "Yarrow Cheney",
+  "lead": "Benedict Cumberbatch",
+  "genre": "Holiday",
+  "collections": [
+   "Illumination",
+   "Grinch"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Migration",
+  "year": 2023,
+  "director": "Guylo Homsy",
+  "lead": "Kumail Nanjiani",
+  "genre": "Family Comedy",
+  "collections": [
+   "Illumination"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Ice Age: Collision Course",
+  "year": 2016,
+  "director": "Galen T. Chu",
+  "lead": "Ray Romano",
+  "genre": "Adventure",
+  "collections": [
+   "Blue Sky",
+   "Ice Age"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Rio 2",
+  "year": 2014,
+  "director": "Carlos Saldanha",
+  "lead": "Jesse Eisenberg",
+  "genre": "Family Comedy",
+  "collections": [
+   "Blue Sky",
+   "Rio"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Hotel Transylvania 2",
+  "year": 2015,
+  "director": "Genndy Tartakovsky",
+  "lead": "Adam Sandler",
+  "genre": "Family Comedy",
+  "collections": [
+   "Hotel Transylvania"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Hotel Transylvania 3: Summer Vacation",
+  "year": 2018,
+  "director": "Genndy Tartakovsky",
+  "lead": "Adam Sandler",
+  "genre": "Family Comedy",
+  "collections": [
+   "Hotel Transylvania"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Penguins of Madagascar",
+  "year": 2014,
+  "director": "Eric Darnell",
+  "lead": "Tom McGrath",
+  "genre": "Family Comedy",
+  "collections": [
+   "DreamWorks Animation",
+   "Madagascar"
+  ],
+  "animated": true
+ },
+ {
+  "title": "The Croods: A New Age",
+  "year": 2020,
+  "director": "Joel Crawford",
+  "lead": "Nicolas Cage",
+  "genre": "Adventure",
+  "collections": [
+   "DreamWorks Animation",
+   "The Croods"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Trolls World Tour",
+  "year": 2020,
+  "director": "Walt Dohrn",
+  "lead": "Anna Kendrick",
+  "genre": "Musical",
+  "collections": [
+   "DreamWorks Animation",
+   "Trolls"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Trolls Band Together",
+  "year": 2023,
+  "director": "Walt Dohrn",
+  "lead": "Anna Kendrick",
+  "genre": "Musical",
+  "collections": [
+   "DreamWorks Animation",
+   "Trolls"
+  ],
+  "animated": true
+ },
+ {
+  "title": "The Road to El Dorado",
+  "year": 2000,
+  "director": "Bibo Bergeron",
+  "lead": "Kevin Kline",
+  "genre": "Adventure",
+  "collections": [
+   "DreamWorks Animation"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Sinbad: Legend of the Seven Seas",
+  "year": 2003,
+  "director": "Patrick Gilmore",
+  "lead": "Brad Pitt",
+  "genre": "Adventure",
+  "collections": [
+   "DreamWorks Animation"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Mr. Peabody & Sherman",
+  "year": 2014,
+  "director": "Rob Minkoff",
+  "lead": "Ty Burrell",
+  "genre": "Family Comedy",
+  "collections": [
+   "DreamWorks Animation"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Turbo",
+  "year": 2013,
+  "director": "David Soren",
+  "lead": "Ryan Reynolds",
+  "genre": "Family Comedy",
+  "collections": [
+   "DreamWorks Animation"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Home",
+  "year": 2015,
+  "director": "Tim Johnson",
+  "lead": "Jim Parsons",
+  "genre": "Family Comedy",
+  "collections": [
+   "DreamWorks Animation"
+  ],
+  "animated": true
+ },
+ {
+  "title": "The Boss Baby",
+  "year": 2017,
+  "director": "Tom McGrath",
+  "lead": "Alec Baldwin",
+  "genre": "Family Comedy",
+  "collections": [
+   "DreamWorks Animation",
+   "Boss Baby"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Captain Underpants: The First Epic Movie",
+  "year": 2017,
+  "director": "David Soren",
+  "lead": "Kevin Hart",
+  "genre": "Family Comedy",
+  "collections": [
+   "DreamWorks Animation"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Abominable",
+  "year": 2019,
+  "director": "Jill Culton",
+  "lead": "Chloe Bennet",
+  "genre": "Adventure",
+  "collections": [
+   "DreamWorks Animation"
+  ],
+  "animated": true
+ },
+ {
+  "title": "The Bad Guys",
+  "year": 2022,
+  "director": "Pierre Perifel",
+  "lead": "Sam Rockwell",
+  "genre": "Heist",
+  "collections": [
+   "DreamWorks Animation",
+   "The Bad Guys"
+  ],
+  "animated": true
+ },
+ {
+  "title": "The Bad Guys 2",
+  "year": 2025,
+  "director": "Pierre Perifel",
+  "lead": "Sam Rockwell",
+  "genre": "Heist",
+  "collections": [
+   "DreamWorks Animation",
+   "The Bad Guys"
+  ],
+  "animated": true
+ },
+ {
+  "title": "The Wild Robot",
+  "year": 2024,
+  "director": "Chris Sanders",
+  "lead": "Lupita Nyong&apos;o",
+  "genre": "Sci-fi",
+  "collections": [
+   "DreamWorks Animation"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Dog Man",
+  "year": 2025,
+  "director": "Peter Hastings",
+  "lead": "Pete Davidson",
+  "genre": "Family Comedy",
+  "collections": [
+   "DreamWorks Animation"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Fantasia",
+  "year": 1940,
+  "director": "James Algar",
+  "lead": "Leopold Stokowski",
+  "genre": "Musical",
+  "collections": [
+   "Disney Animation",
+   "Fantasia"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Fantasia 2000",
+  "year": 1999,
+  "director": "James Algar",
+  "lead": "James Levine",
+  "genre": "Musical",
+  "collections": [
+   "Disney Animation",
+   "Fantasia"
+  ],
+  "animated": true
+ },
+ {
+  "title": "The Many Adventures of Winnie the Pooh",
+  "year": 1977,
+  "director": "John Lounsbery",
+  "lead": "Sebastian Cabot",
+  "genre": "Family Comedy",
+  "collections": [
+   "Disney Animation",
+   "Winnie the Pooh"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Winnie the Pooh",
+  "year": 2011,
+  "director": "Stephen J. Anderson",
+  "lead": "Jim Cummings",
+  "genre": "Family Comedy",
+  "collections": [
+   "Disney Animation",
+   "Winnie the Pooh"
+  ],
+  "animated": true
+ },
+ {
+  "title": "The Adventures of Ichabod and Mr. Toad",
+  "year": 1949,
+  "director": "James Algar",
+  "lead": "Bing Crosby",
+  "genre": "Family Comedy",
+  "collections": [
+   "Disney Animation"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Christopher Robin",
+  "year": 2018,
+  "director": "Marc Forster",
+  "lead": "Ewan McGregor",
+  "genre": "Family Comedy",
+  "collections": [
+   "Disney Live Action",
+   "Winnie the Pooh"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Haunted Mansion",
+  "year": 2023,
+  "director": "Justin Simien",
+  "lead": "LaKeith Stanfield",
+  "genre": "Horror",
+  "collections": [
+   "Haunted Mansion"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Disenchanted",
+  "year": 2022,
+  "director": "Adam Shankman",
+  "lead": "Amy Adams",
+  "genre": "Musical",
+  "collections": [
+   "Enchanted"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Hocus Pocus 2",
+  "year": 2022,
+  "director": "Anne Fletcher",
+  "lead": "Bette Midler",
+  "genre": "Holiday",
+  "collections": [
+   "Hocus Pocus"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Lion King II: Simba's Pride",
+  "year": 1998,
+  "director": "Darrell Rooney",
+  "lead": "Matthew Broderick",
+  "genre": "Musical",
+  "collections": [
+   "Disney Animation",
+   "The Lion King"
+  ],
+  "animated": true
+ },
+ {
+  "title": "The Peanuts Movie",
+  "year": 2015,
+  "director": "Steve Martino",
+  "lead": "Noah Schnapp",
+  "genre": "Family Comedy",
+  "collections": [
+   "Blue Sky",
+   "Peanuts"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Ferdinand",
+  "year": 2017,
+  "director": "Carlos Saldanha",
+  "lead": "John Cena",
+  "genre": "Family Comedy",
+  "collections": [
+   "Blue Sky"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Spies in Disguise",
+  "year": 2019,
+  "director": "Nick Bruno",
+  "lead": "Rachel Brosnahan",
+  "genre": "Spy",
+  "collections": [
+   "Blue Sky"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Epic",
+  "year": 2013,
+  "director": "Chris Wedge",
+  "lead": "Amanda Seyfried",
+  "genre": "Adventure",
+  "collections": [
+   "Blue Sky"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Smallfoot",
+  "year": 2018,
+  "director": "Karey Kirkpatrick",
+  "lead": "Channing Tatum",
+  "genre": "Family Comedy",
+  "collections": [],
+  "animated": true
+ },
+ {
+  "title": "Storks",
+  "year": 2016,
+  "director": "Nicholas Stoller",
+  "lead": "Andy Samberg",
+  "genre": "Family Comedy",
+  "collections": [],
+  "animated": true
+ },
+ {
+  "title": "The Mitchells vs. the Machines",
+  "year": 2021,
+  "director": "Michael Rianda",
+  "lead": "Abbi Jacobson",
+  "genre": "Sci-fi",
+  "collections": [],
+  "animated": true
+ },
+ {
+  "title": "KPop Demon Hunters",
+  "year": 2025,
+  "director": "Chris Appelhans",
+  "lead": "Arden Cho",
+  "genre": "Musical",
+  "collections": [],
+  "animated": true
+ },
+ {
+  "title": "Missing Link",
+  "year": 2019,
+  "director": "Chris Butler",
+  "lead": "Hugh Jackman",
+  "genre": "Adventure",
+  "collections": [
+   "Laika"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Wallace & Gromit: The Curse of the Were-Rabbit",
+  "year": 2005,
+  "director": "Steve Box",
+  "lead": "Peter Sallis",
+  "genre": "Family Comedy",
+  "collections": [
+   "DreamWorks Animation"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Bridesmaids",
+  "year": 2011,
+  "director": "Paul Feig",
+  "lead": "Kristen Wiig",
+  "genre": "Comedy",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Pineapple Express",
+  "year": 2008,
+  "director": "David Gordon Green",
+  "lead": "Seth Rogen",
+  "genre": "Comedy",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Blades of Glory",
+  "year": 2007,
+  "director": "Josh Gordon",
+  "lead": "Will Ferrell",
+  "genre": "Sports",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "The Campaign",
+  "year": 2012,
+  "director": "Jay Roach",
+  "lead": "Will Ferrell",
+  "genre": "Comedy",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Tommy Boy",
+  "year": 1995,
+  "director": "Peter Segal",
+  "lead": "Chris Farley",
+  "genre": "Comedy",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Anastasia",
+  "year": 1997,
+  "director": "Don Bluth",
+  "lead": "Meg Ryan",
+  "genre": "Musical",
+  "collections": [],
+  "animated": true
+ },
+ {
+  "title": "Billy Madison",
+  "year": 1995,
+  "director": "Tamra Davis",
+  "lead": "Adam Sandler",
+  "genre": "Comedy",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "The Wedding Singer",
+  "year": 1998,
+  "director": "Frank Coraci",
+  "lead": "Adam Sandler",
+  "genre": "Romantic",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Looney Tunes: Back in Action",
+  "year": 2003,
+  "director": "Joe Dante",
+  "lead": "Brendan Fraser",
+  "genre": "Family Comedy",
+  "collections": [
+   "Looney Tunes"
+  ],
+  "animated": true
+ },
+ {
+  "title": "The SpongeBob Movie: Sponge Out of Water",
+  "year": 2015,
+  "director": "Mike Mitchell",
+  "lead": "Tom Kenny",
+  "genre": "Family Comedy",
+  "collections": [
+   "SpongeBob"
+  ],
+  "animated": true
+ },
+ {
+  "title": "The Garfield Movie",
+  "year": 2024,
+  "director": "Mark Dindal",
+  "lead": "Chris Pratt",
+  "genre": "Family Comedy",
+  "collections": [
+   "Garfield"
+  ],
+  "animated": true
+ },
+ {
+  "title": "50 First Dates",
+  "year": 2004,
+  "director": "Peter Segal",
+  "lead": "Adam Sandler",
+  "genre": "Romantic",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Pokémon Heroes",
+  "year": 2002,
+  "director": "Jim Malone",
+  "lead": "Eric Stuart",
+  "genre": "Adventure",
+  "collections": [
+   "Pokemon"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Pokémon Ranger and the Temple of the Sea",
+  "year": 2006,
+  "director": "Kunihiko Yuyama",
+  "lead": "Sarah Natochenny",
+  "genre": "Adventure",
+  "collections": [
+   "Pokemon"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Pokémon: The Rise of Darkrai",
+  "year": 2007,
+  "director": "Kunihiko Yuyama",
+  "lead": "Rica Matsumoto",
+  "genre": "Adventure",
+  "collections": [
+   "Pokemon"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Pokémon the Movie: I Choose You!",
+  "year": 2017,
+  "director": "Kunihiko Yuyama",
+  "lead": "Unsho Ishizuka",
+  "genre": "Adventure",
+  "collections": [
+   "Pokemon"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Scooby-Doo! and the Monster of Mexico",
+  "year": 2003,
+  "director": "Scott Jeralds",
+  "lead": "Casey Kasem",
+  "genre": "Mystery",
+  "collections": [
+   "Scooby-Doo"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Scooby-Doo! and the Loch Ness Monster",
+  "year": 2004,
+  "director": "Scott Jeralds",
+  "lead": "Frank Welker",
+  "genre": "Mystery",
+  "collections": [
+   "Scooby-Doo"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Aloha, Scooby-Doo!",
+  "year": 2005,
+  "director": "Tim Maltby",
+  "lead": "Frank Welker",
+  "genre": "Mystery",
+  "collections": [
+   "Scooby-Doo"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Scooby-Doo! Pirates Ahoy!",
+  "year": 2006,
+  "director": "Chuck Sheetz",
+  "lead": "Frank Welker",
+  "genre": "Mystery",
+  "collections": [
+   "Scooby-Doo"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Scoob!",
+  "year": 2020,
+  "director": "Tony Cervone",
+  "lead": "Will Forte",
+  "genre": "Family Comedy",
+  "collections": [
+   "Scooby-Doo"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Once Upon a Time in... Hollywood",
+  "year": 2019,
+  "director": "Quentin Tarantino",
+  "lead": "Leonardo DiCaprio",
+  "genre": "Drama",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Jackie Brown",
+  "year": 1997,
+  "director": "Quentin Tarantino",
+  "lead": "Pam Grier",
+  "genre": "Crime",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "The Curious Case of Benjamin Button",
+  "year": 2008,
+  "director": "David Fincher",
+  "lead": "Brad Pitt",
+  "genre": "Drama",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "The Girl with the Dragon Tattoo",
+  "year": 2011,
+  "director": "David Fincher",
+  "lead": "Daniel Craig",
+  "genre": "Thriller",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Panic Room",
+  "year": 2002,
+  "director": "David Fincher",
+  "lead": "Jodie Foster",
+  "genre": "Thriller",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Prisoners",
+  "year": 2013,
+  "director": "Denis Villeneuve",
+  "lead": "Hugh Jackman",
+  "genre": "Thriller",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Sicario",
+  "year": 2015,
+  "director": "Denis Villeneuve",
+  "lead": "Emily Blunt",
+  "genre": "Crime",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Raising Arizona",
+  "year": 1987,
+  "director": "Coen Brothers",
+  "lead": "Nicolas Cage",
+  "genre": "Comedy",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Burn After Reading",
+  "year": 2008,
+  "director": "Coen Brothers",
+  "lead": "Brad Pitt",
+  "genre": "Comedy",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "True Grit",
+  "year": 2010,
+  "director": "Coen Brothers",
+  "lead": "Jeff Bridges",
+  "genre": "Western",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Click",
+  "year": 2006,
+  "director": "Frank Coraci",
+  "lead": "Adam Sandler",
+  "genre": "Comedy",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+  "year": 1964,
+  "director": "Stanley Kubrick",
+  "lead": "Peter Sellers",
+  "genre": "Comedy",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "The Grand Budapest Hotel",
+  "year": 2014,
+  "director": "Wes Anderson",
+  "lead": "Ralph Fiennes",
+  "genre": "Comedy",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Isle of Dogs",
+  "year": 2018,
+  "director": "Wes Anderson",
+  "lead": "Bryan Cranston",
+  "genre": "Adventure",
+  "collections": [],
+  "animated": true
+ },
+ {
+  "title": "The Life Aquatic with Steve Zissou",
+  "year": 2004,
+  "director": "Wes Anderson",
+  "lead": "Bill Murray",
+  "genre": "Comedy",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "The Darjeeling Limited",
+  "year": 2007,
+  "director": "Wes Anderson",
+  "lead": "Owen Wilson",
+  "genre": "Comedy",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Asteroid City",
+  "year": 2023,
+  "director": "Wes Anderson",
+  "lead": "Jason Schwartzman",
+  "genre": "Comedy",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Eurovision Song Contest: The Story of Fire Saga",
+  "year": 2020,
+  "director": "David Dobkin",
+  "lead": "Will Ferrell",
+  "genre": "Musical",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Schindler's List",
+  "year": 1993,
+  "director": "Steven Spielberg",
+  "lead": "Liam Neeson",
+  "genre": "War",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Close Encounters of the Third Kind",
+  "year": 1977,
+  "director": "Steven Spielberg",
+  "lead": "Richard Dreyfuss",
+  "genre": "Sci-fi",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Ready Player One",
+  "year": 2018,
+  "director": "Steven Spielberg",
+  "lead": "Tye Sheridan",
+  "genre": "Sci-fi",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "War of the Worlds",
+  "year": 2005,
+  "director": "Steven Spielberg",
+  "lead": "Tom Cruise",
+  "genre": "Sci-fi",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "The Adventures of Tintin",
+  "year": 2011,
+  "director": "Steven Spielberg",
+  "lead": "Jamie Bell",
+  "genre": "Adventure",
+  "collections": [],
+  "animated": true
+ },
+ {
+  "title": "Contact",
+  "year": 1997,
+  "director": "Robert Zemeckis",
+  "lead": "Jodie Foster",
+  "genre": "Sci-fi",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Vice",
+  "year": 2018,
+  "director": "Adam McKay",
+  "lead": "Christian Bale",
+  "genre": "Biographical",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "The Wolf of Wall Street",
+  "year": 2013,
+  "director": "Martin Scorsese",
+  "lead": "Leonardo DiCaprio",
+  "genre": "Biographical",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Casino",
+  "year": 1995,
+  "director": "Martin Scorsese",
+  "lead": "Robert De Niro",
+  "genre": "Crime",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "The Irishman",
+  "year": 2019,
+  "director": "Martin Scorsese",
+  "lead": "Robert De Niro",
+  "genre": "Crime",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Killers of the Flower Moon",
+  "year": 2023,
+  "director": "Martin Scorsese",
+  "lead": "Leonardo DiCaprio",
+  "genre": "Crime",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "The Aviator",
+  "year": 2004,
+  "director": "Martin Scorsese",
+  "lead": "Leonardo DiCaprio",
+  "genre": "Biographical",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Black Hawk Down",
+  "year": 2001,
+  "director": "Ridley Scott",
+  "lead": "Josh Hartnett",
+  "genre": "War",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "American Gangster",
+  "year": 2007,
+  "director": "Ridley Scott",
+  "lead": "Denzel Washington",
+  "genre": "Crime",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "True Lies",
+  "year": 1994,
+  "director": "James Cameron",
+  "lead": "Arnold Schwarzenegger",
+  "genre": "Spy",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Signs",
+  "year": 2002,
+  "director": "M. Night Shyamalan",
+  "lead": "Mel Gibson",
+  "genre": "Sci-fi",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Looper",
+  "year": 2012,
+  "director": "Rian Johnson",
+  "lead": "Joseph Gordon-Levitt",
+  "genre": "Sci-fi",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "One Battle After Another",
+  "year": 2025,
+  "director": "Paul Thomas Anderson",
+  "lead": "Leonardo DiCaprio",
+  "genre": "Thriller",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Sinners",
+  "year": 2025,
+  "director": "Ryan Coogler",
+  "lead": "Michael B. Jordan",
+  "genre": "Horror",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Weapons",
+  "year": 2025,
+  "director": "Zach Cregger",
+  "lead": "Julia Garner",
+  "genre": "Horror",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Hot Fuzz",
+  "year": 2007,
+  "director": "Edgar Wright",
+  "lead": "Simon Pegg",
+  "genre": "Comedy",
+  "collections": [
+   "Cornetto Trilogy"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Shaun of the Dead",
+  "year": 2004,
+  "director": "Edgar Wright",
+  "lead": "Simon Pegg",
+  "genre": "Comedy",
+  "collections": [
+   "Cornetto Trilogy"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Baby Driver",
+  "year": 2017,
+  "director": "Edgar Wright",
+  "lead": "Ansel Elgort",
+  "genre": "Heist",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Scott Pilgrim vs. the World",
+  "year": 2010,
+  "director": "Edgar Wright",
+  "lead": "Michael Cera",
+  "genre": "Comedy",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "The Godfather Part II",
+  "year": 1974,
+  "director": "Francis Ford Coppola",
+  "lead": "Al Pacino",
+  "genre": "Drama",
+  "collections": [
+   "The Godfather"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Heat",
+  "year": 1995,
+  "director": "Michael Mann",
+  "lead": "Al Pacino",
+  "genre": "Heist",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Scarface",
+  "year": 1983,
+  "director": "Brian De Palma",
+  "lead": "Al Pacino",
+  "genre": "Crime",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "12 Angry Men",
+  "year": 1957,
+  "director": "Sidney Lumet",
+  "lead": "Henry Fonda",
+  "genre": "Drama",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "One Flew Over the Cuckoo's Nest",
+  "year": 1975,
+  "director": "Miloš Forman",
+  "lead": "Jack Nicholson",
+  "genre": "Drama",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Dead Poets Society",
+  "year": 1989,
+  "director": "Peter Weir",
+  "lead": "Robin Williams",
+  "genre": "Drama",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Stand by Me",
+  "year": 1986,
+  "director": "Rob Reiner",
+  "lead": "Wil Wheaton",
+  "genre": "Coming of Age",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Spotlight",
+  "year": 2015,
+  "director": "Tom McCarthy",
+  "lead": "Mark Ruffalo",
+  "genre": "Drama",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Gran Torino",
+  "year": 2008,
+  "director": "Clint Eastwood",
+  "lead": "Clint Eastwood",
+  "genre": "Drama",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Ford v Ferrari",
+  "year": 2019,
+  "director": "James Mangold",
+  "lead": "Matt Damon",
+  "genre": "Sports",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "F1: The Movie",
+  "year": 2025,
+  "director": "Joseph Kosinski",
+  "lead": "Brad Pitt",
+  "genre": "Sports",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Rush",
+  "year": 2013,
+  "director": "Ron Howard",
+  "lead": "Daniel Brühl",
+  "genre": "Sports",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Air",
+  "year": 2023,
+  "director": "Ben Affleck",
+  "lead": "Matt Damon",
+  "genre": "Sports",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Apocalypse Now",
+  "year": 1979,
+  "director": "Francis Ford Coppola",
+  "lead": "Martin Sheen",
+  "genre": "War",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Platoon",
+  "year": 1986,
+  "director": "Oliver Stone",
+  "lead": "Charlie Sheen",
+  "genre": "War",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Fury",
+  "year": 2014,
+  "director": "David Ayer",
+  "lead": "Brad Pitt",
+  "genre": "War",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Lone Survivor",
+  "year": 2013,
+  "director": "Peter Berg",
+  "lead": "Mark Wahlberg",
+  "genre": "War",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "The Hurt Locker",
+  "year": 2008,
+  "director": "Kathryn Bigelow",
+  "lead": "Jeremy Renner",
+  "genre": "War",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Greyhound",
+  "year": 2020,
+  "director": "Aaron Schneider",
+  "lead": "Tom Hanks",
+  "genre": "War",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "All Quiet on the Western Front",
+  "year": 2022,
+  "director": "Edward Berger",
+  "lead": "Felix Kammerer",
+  "genre": "War",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Argo",
+  "year": 2012,
+  "director": "Ben Affleck",
+  "lead": "Ben Affleck",
+  "genre": "Thriller",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Casino Royale",
+  "year": 2006,
+  "director": "Martin Campbell",
+  "lead": "Daniel Craig",
+  "genre": "Spy",
+  "collections": [
+   "James Bond"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Skyfall",
+  "year": 2012,
+  "director": "Sam Mendes",
+  "lead": "Daniel Craig",
+  "genre": "Spy",
+  "collections": [
+   "James Bond"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Bourne Identity",
+  "year": 2002,
+  "director": "Doug Liman",
+  "lead": "Franka Potente",
+  "genre": "Spy",
+  "collections": [
+   "Bourne"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Edge of Tomorrow",
+  "year": 2014,
+  "director": "Doug Liman",
+  "lead": "Tom Cruise",
+  "genre": "Sci-fi",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "District 9",
+  "year": 2009,
+  "director": "Neill Blomkamp",
+  "lead": "Sharlto Copley",
+  "genre": "Sci-fi",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Children of Men",
+  "year": 2006,
+  "director": "Alfonso Cuarón",
+  "lead": "Julianne Moore",
+  "genre": "Dystopian",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Independence Day",
+  "year": 1996,
+  "director": "Roland Emmerich",
+  "lead": "Will Smith",
+  "genre": "Sci-fi",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "The Fifth Element",
+  "year": 1997,
+  "director": "Luc Besson",
+  "lead": "Bruce Willis",
+  "genre": "Sci-fi",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Gravity",
+  "year": 2013,
+  "director": "Alfonso Cuarón",
+  "lead": "Sandra Bullock",
+  "genre": "Sci-fi",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "Wayne's World",
+  "year": 1992,
+  "director": "Penelope Spheeris",
+  "lead": "Mike Myers",
+  "genre": "Comedy",
+  "collections": [],
+  "animated": false
+ },
+ {
+  "title": "A Quiet Place: Day One",
+  "year": 2024,
+  "director": "Michael Sarnoski",
+  "lead": "Lupita Nyong&apos;o",
+  "genre": "Horror",
+  "collections": [
+   "A Quiet Place"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Ace Ventura: When Nature Calls",
+  "year": 1995,
+  "director": "Steve Oedekerk",
+  "lead": "Jim Carrey",
+  "genre": "Comedy",
+  "collections": [
+   "Ace Ventura"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Air Bud: Golden Receiver",
+  "year": 1998,
+  "director": "Richard Martin",
+  "lead": "Kevin Zegers",
+  "genre": "Sports",
+  "collections": [
+   "Air Bud"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Alien³",
+  "year": 1992,
+  "director": "David Fincher",
+  "lead": "Sigourney Weaver",
+  "genre": "Sci-fi",
+  "collections": [
+   "Alien"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Alien: Resurrection",
+  "year": 1997,
+  "director": "Jean-Pierre Jeunet",
+  "lead": "Sigourney Weaver",
+  "genre": "Sci-fi",
+  "collections": [
+   "Alien"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Alien: Covenant",
+  "year": 2017,
+  "director": "Ridley Scott",
+  "lead": "Michael Fassbender",
+  "genre": "Sci-fi",
+  "collections": [
+   "Alien"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Alvin and the Chipmunks: The Road Chip",
+  "year": 2015,
+  "director": "Walt Becker",
+  "lead": "Jason Lee",
+  "genre": "Family Comedy",
+  "collections": [
+   "Alvin and the Chipmunks"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Last Airbender",
+  "year": 2010,
+  "director": "M. Night Shyamalan",
+  "lead": "Noah Ringer",
+  "genre": "Fantasy",
+  "collections": [
+   "Avatar: The Last Airbender"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Batman",
+  "year": 1966,
+  "director": "Leslie H. Martinson",
+  "lead": "Adam West",
+  "genre": "Superhero",
+  "collections": [
+   "DC",
+   "Batman"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Batman",
+  "year": 1989,
+  "director": "Tim Burton",
+  "lead": "Michael Keaton",
+  "genre": "Superhero",
+  "collections": [
+   "DC",
+   "Batman"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Batman Returns",
+  "year": 1992,
+  "director": "Tim Burton",
+  "lead": "Michael Keaton",
+  "genre": "Superhero",
+  "collections": [
+   "DC",
+   "Batman"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Batman: Mask of the Phantasm",
+  "year": 1993,
+  "director": "Kevin Altieri",
+  "lead": "Kevin Conroy",
+  "genre": "Superhero",
+  "collections": [
+   "DC",
+   "Batman"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Batman Forever",
+  "year": 1995,
+  "director": "Joel Schumacher",
+  "lead": "Val Kilmer",
+  "genre": "Superhero",
+  "collections": [
+   "DC",
+   "Batman"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Batman & Robin",
+  "year": 1997,
+  "director": "Joel Schumacher",
+  "lead": "Arnold Schwarzenegger",
+  "genre": "Superhero",
+  "collections": [
+   "DC",
+   "Batman"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Boss Baby: Family Business",
+  "year": 2021,
+  "director": "Tom McGrath",
+  "lead": "Alec Baldwin",
+  "genre": "Family Comedy",
+  "collections": [
+   "DreamWorks Animation",
+   "Boss Baby"
+  ],
+  "animated": true
+ },
+ {
+  "title": "The Bourne Supremacy",
+  "year": 2004,
+  "director": "Paul Greengrass",
+  "lead": "Matt Damon",
+  "genre": "Spy",
+  "collections": [
+   "Bourne"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Bourne Ultimatum",
+  "year": 2007,
+  "director": "Paul Greengrass",
+  "lead": "Matt Damon",
+  "genre": "Spy",
+  "collections": [
+   "Bourne"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Bourne Legacy",
+  "year": 2012,
+  "director": "Tony Gilroy",
+  "lead": "Jeremy Renner",
+  "genre": "Spy",
+  "collections": [
+   "Bourne"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Jason Bourne",
+  "year": 2016,
+  "director": "Paul Greengrass",
+  "lead": "Matt Damon",
+  "genre": "Spy",
+  "collections": [
+   "Bourne"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Cloverfield",
+  "year": 2008,
+  "director": "Matt Reeves",
+  "lead": "Mike Vogel",
+  "genre": "Sci-fi",
+  "collections": [
+   "Cloverfield"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The World's End",
+  "year": 2013,
+  "director": "Edgar Wright",
+  "lead": "Simon Pegg",
+  "genre": "Comedy",
+  "collections": [
+   "Cornetto Trilogy"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Superman",
+  "year": 1978,
+  "director": "Richard Donner",
+  "lead": "Christopher Reeve",
+  "genre": "Superhero",
+  "collections": [
+   "DC",
+   "Superman"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Superman II",
+  "year": 1980,
+  "director": "Richard Lester",
+  "lead": "Gene Hackman",
+  "genre": "Superhero",
+  "collections": [
+   "DC",
+   "Superman"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Superman III",
+  "year": 1983,
+  "director": "Richard Lester",
+  "lead": "Christopher Reeve",
+  "genre": "Superhero",
+  "collections": [
+   "DC",
+   "Superman"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Supergirl",
+  "year": 1984,
+  "director": "Jeannot Szwarc",
+  "lead": "Helen Slater",
+  "genre": "Superhero",
+  "collections": [
+   "DC",
+   "Superman"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Superman IV: The Quest for Peace",
+  "year": 1987,
+  "director": "Sidney J. Furie",
+  "lead": "Christopher Reeve",
+  "genre": "Superhero",
+  "collections": [
+   "DC",
+   "Superman"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Steel",
+  "year": 1997,
+  "director": "Kenneth Johnson",
+  "lead": "Shaquille O&apos;Neal",
+  "genre": "Superhero",
+  "collections": [
+   "DC"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Catwoman",
+  "year": 2004,
+  "director": "Pitof",
+  "lead": "Halle Berry",
+  "genre": "Superhero",
+  "collections": [
+   "DC"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Constantine",
+  "year": 2005,
+  "director": "Francis Lawrence",
+  "lead": "Keanu Reeves",
+  "genre": "Fantasy",
+  "collections": [
+   "DC"
+  ],
+  "animated": false
+ },
+ {
+  "title": "V for Vendetta",
+  "year": 2005,
+  "director": "James McTeigue",
+  "lead": "Hugo Weaving",
+  "genre": "Dystopian",
+  "collections": [
+   "DC"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Superman Returns",
+  "year": 2006,
+  "director": "Bryan Singer",
+  "lead": "Brandon Routh",
+  "genre": "Superhero",
+  "collections": [
+   "DC",
+   "Superman"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Jonah Hex",
+  "year": 2010,
+  "director": "Jimmy Hayward",
+  "lead": "Josh Brolin",
+  "genre": "Western",
+  "collections": [
+   "DC"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Teen Titans GO! To the Movies",
+  "year": 2018,
+  "director": "Aaron Horvath",
+  "lead": "Greg Cipes",
+  "genre": "Superhero",
+  "collections": [
+   "DC"
+  ],
+  "animated": true
+ },
+ {
+  "title": "DC League of Super-Pets",
+  "year": 2022,
+  "director": "Samuel J. Levine",
+  "lead": "Dwayne Johnson",
+  "genre": "Superhero",
+  "collections": [
+   "DC"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Clayface",
+  "year": 2026,
+  "director": "James Watkins",
+  "lead": "Tom Rhys Harries",
+  "genre": "Horror",
+  "collections": [
+   "DC"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Diary of a Wimpy Kid: Dog Days",
+  "year": 2012,
+  "director": "David Bowers",
+  "lead": "Zachary Gordon",
+  "genre": "Family Comedy",
+  "collections": [
+   "Diary of a Wimpy Kid"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Diary of a Wimpy Kid: The Long Haul",
+  "year": 2017,
+  "director": "David Bowers",
+  "lead": "Jason Drucker",
+  "genre": "Family Comedy",
+  "collections": [
+   "Diary of a Wimpy Kid"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Die Hard 2",
+  "year": 1990,
+  "director": "Renny Harlin",
+  "lead": "Bruce Willis",
+  "genre": "Action",
+  "collections": [
+   "Die Hard"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Die Hard with a Vengeance",
+  "year": 1995,
+  "director": "John McTiernan",
+  "lead": "Bruce Willis",
+  "genre": "Action",
+  "collections": [
+   "Die Hard"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Live Free or Die Hard",
+  "year": 2007,
+  "director": "Len Wiseman",
+  "lead": "Bruce Willis",
+  "genre": "Action",
+  "collections": [
+   "Die Hard"
+  ],
+  "animated": false
+ },
+ {
+  "title": "A Good Day to Die Hard",
+  "year": 2013,
+  "director": "John Moore",
+  "lead": "Bruce Willis",
+  "genre": "Action",
+  "collections": [
+   "Die Hard"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Saludos Amigos",
+  "year": 1942,
+  "director": "Wilfred Jackson",
+  "lead": "Fred Shields",
+  "genre": "Musical",
+  "collections": [
+   "Disney Animation"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Make Mine Music",
+  "year": 1946,
+  "director": "Robert Cormack",
+  "lead": "Nelson Eddy",
+  "genre": "Musical",
+  "collections": [
+   "Disney Animation"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Fun and Fancy Free",
+  "year": 1947,
+  "director": "Jack Kinney",
+  "lead": "Edgar Bergen",
+  "genre": "Musical",
+  "collections": [
+   "Disney Animation"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Melody Time",
+  "year": 1948,
+  "director": "Clyde Geronimi",
+  "lead": "Roy Rogers",
+  "genre": "Musical",
+  "collections": [
+   "Disney Animation"
+  ],
+  "animated": true
+ },
+ {
+  "title": "DuckTales: The Movie - Treasure of the Lost Lamp",
+  "year": 1990,
+  "director": "Bob Hathcock",
+  "lead": "Alan Young",
+  "genre": "Adventure",
+  "collections": [
+   "Disney Animation"
+  ],
+  "animated": true
+ },
+ {
+  "title": "A Goofy Movie",
+  "year": 1995,
+  "director": "Kevin Lima",
+  "lead": "Bill Farmer",
+  "genre": "Family Comedy",
+  "collections": [
+   "Disney Animation"
+  ],
+  "animated": true
+ },
+ {
+  "title": "The Tigger Movie",
+  "year": 2000,
+  "director": "Jun Falkenstein",
+  "lead": "Jim Cummings",
+  "genre": "Family Comedy",
+  "collections": [
+   "Disney Animation",
+   "Winnie the Pooh"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Return to Never Land",
+  "year": 2002,
+  "director": "Robin Budd",
+  "lead": "Blayne Weaver",
+  "genre": "Adventure",
+  "collections": [
+   "Disney Animation"
+  ],
+  "animated": true
+ },
+ {
+  "title": "The Jungle Book 2",
+  "year": 2003,
+  "director": "Steve Trenbirth",
+  "lead": "John Goodman",
+  "genre": "Family Comedy",
+  "collections": [
+   "Disney Animation"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Piglet's Big Movie",
+  "year": 2003,
+  "director": "Francis Glebas",
+  "lead": "John Fiedler",
+  "genre": "Family Comedy",
+  "collections": [
+   "Disney Animation",
+   "Winnie the Pooh"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Pooh's Heffalump Movie",
+  "year": 2005,
+  "director": "Frank Nissen",
+  "lead": "Jim Cummings",
+  "genre": "Family Comedy",
+  "collections": [
+   "Disney Animation",
+   "Winnie the Pooh"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Planes",
+  "year": 2013,
+  "director": "Klay Hall",
+  "lead": "Carlos Alazraqui",
+  "genre": "Family Comedy",
+  "collections": [
+   "Disney Animation"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Planes: Fire & Rescue",
+  "year": 2014,
+  "director": "Bobs Gannaway",
+  "lead": "Dane Cook",
+  "genre": "Family Comedy",
+  "collections": [
+   "Disney Animation"
+  ],
+  "animated": true
+ },
+ {
+  "title": "101 Dalmatians",
+  "year": 1996,
+  "director": "Stephen Herek",
+  "lead": "Glenn Close",
+  "genre": "Family Comedy",
+  "collections": [
+   "Disney Live Action"
+  ],
+  "animated": false
+ },
+ {
+  "title": "102 Dalmatians",
+  "year": 2000,
+  "director": "Kevin Lima",
+  "lead": "Glenn Close",
+  "genre": "Family Comedy",
+  "collections": [
+   "Disney Live Action"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Alice Through the Looking Glass",
+  "year": 2016,
+  "director": "James Bobin",
+  "lead": "Mia Wasikowska",
+  "genre": "Fantasy",
+  "collections": [
+   "Disney Live Action"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Dumbo",
+  "year": 2019,
+  "director": "Tim Burton",
+  "lead": "Colin Farrell",
+  "genre": "Fantasy",
+  "collections": [
+   "Disney Live Action"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Moana",
+  "year": 2026,
+  "director": "Thomas Kail",
+  "lead": "Dwayne Johnson",
+  "genre": "Adventure",
+  "collections": [
+   "Disney Live Action",
+   "Moana"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Spirit Untamed",
+  "year": 2021,
+  "director": "Elaine Bogan",
+  "lead": "Isabela Merced",
+  "genre": "Adventure",
+  "collections": [
+   "DreamWorks Animation"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Ruby Gillman: Teenage Kraken",
+  "year": 2023,
+  "director": "Kirk DeMicco",
+  "lead": "Jane Fonda",
+  "genre": "Family Comedy",
+  "collections": [
+   "DreamWorks Animation"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Gabby's Dollhouse: The Movie",
+  "year": 2025,
+  "director": "Ryan Crego",
+  "lead": "Laila Lockhart Kraner",
+  "genre": "Family Comedy",
+  "collections": [
+   "DreamWorks Animation"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Dumb and Dumberer: When Harry Met Lloyd",
+  "year": 2003,
+  "director": "Troy Miller",
+  "lead": "Derek Richardson",
+  "genre": "Comedy",
+  "collections": [
+   "Dumb and Dumber"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Dune",
+  "year": 1984,
+  "director": "David Lynch",
+  "lead": "Kyle MacLachlan",
+  "genre": "Sci-fi",
+  "collections": [
+   "Dune"
+  ],
+  "animated": false
+ },
+ {
+  "title": "2 Fast 2 Furious",
+  "year": 2003,
+  "director": "John Singleton",
+  "lead": "Paul Walker",
+  "genre": "Action",
+  "collections": [
+   "Fast and Furious"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Fast and the Furious: Tokyo Drift",
+  "year": 2006,
+  "director": "Justin Lin",
+  "lead": "Lucas Black",
+  "genre": "Action",
+  "collections": [
+   "Fast and Furious"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Fast & Furious",
+  "year": 2009,
+  "director": "Justin Lin",
+  "lead": "Vin Diesel",
+  "genre": "Action",
+  "collections": [
+   "Fast and Furious"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Fast Five",
+  "year": 2011,
+  "director": "Justin Lin",
+  "lead": "Vin Diesel",
+  "genre": "Heist",
+  "collections": [
+   "Fast and Furious"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Fast & Furious 6",
+  "year": 2013,
+  "director": "Justin Lin",
+  "lead": "Vin Diesel",
+  "genre": "Action",
+  "collections": [
+   "Fast and Furious"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Furious 7",
+  "year": 2015,
+  "director": "James Wan",
+  "lead": "Vin Diesel",
+  "genre": "Action",
+  "collections": [
+   "Fast and Furious"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Fate of the Furious",
+  "year": 2017,
+  "director": "F. Gary Gray",
+  "lead": "Vin Diesel",
+  "genre": "Action",
+  "collections": [
+   "Fast and Furious"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Fast & Furious Presents: Hobbs & Shaw",
+  "year": 2019,
+  "director": "David Leitch",
+  "lead": "Dwayne Johnson",
+  "genre": "Action",
+  "collections": [
+   "Fast and Furious"
+  ],
+  "animated": false
+ },
+ {
+  "title": "F9: The Fast Saga",
+  "year": 2021,
+  "director": "Justin Lin",
+  "lead": "Vin Diesel",
+  "genre": "Action",
+  "collections": [
+   "Fast and Furious"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Fast X",
+  "year": 2023,
+  "director": "Louis Leterrier",
+  "lead": "Vin Diesel",
+  "genre": "Action",
+  "collections": [
+   "Fast and Furious"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Freaky Friday",
+  "year": 1976,
+  "director": "Gary Nelson",
+  "lead": "Barbara Harris",
+  "genre": "Family Comedy",
+  "collections": [
+   "Freaky Friday"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Snake Eyes",
+  "year": 2021,
+  "director": "Robert Schwentke",
+  "lead": "Henry Golding",
+  "genre": "Action",
+  "collections": [
+   "G.I. Joe"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Ghostbusters",
+  "year": 2016,
+  "director": "Paul Feig",
+  "lead": "Melissa McCarthy",
+  "genre": "Comedy",
+  "collections": [
+   "Ghostbusters"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Gremlins 2: The New Batch",
+  "year": 1990,
+  "director": "Joe Dante",
+  "lead": "Zach Galligan",
+  "genre": "Horror",
+  "collections": [
+   "Gremlins"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Happy Feet Two",
+  "year": 2011,
+  "director": "Gary Eck",
+  "lead": "Elijah Wood",
+  "genre": "Musical",
+  "collections": [
+   "Happy Feet"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Murder on the Orient Express",
+  "year": 1974,
+  "director": "Sidney Lumet",
+  "lead": "Albert Finney",
+  "genre": "Mystery",
+  "collections": [
+   "Hercule Poirot"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Death on the Nile",
+  "year": 1978,
+  "director": "John Guillermin",
+  "lead": "Peter Ustinov",
+  "genre": "Mystery",
+  "collections": [
+   "Hercule Poirot"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Evil Under the Sun",
+  "year": 1982,
+  "director": "Guy Hamilton",
+  "lead": "Peter Ustinov",
+  "genre": "Mystery",
+  "collections": [
+   "Hercule Poirot"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Dr. No",
+  "year": 1962,
+  "director": "Terence Young",
+  "lead": "Sean Connery",
+  "genre": "Spy",
+  "collections": [
+   "James Bond"
+  ],
+  "animated": false
+ },
+ {
+  "title": "From Russia with Love",
+  "year": 1963,
+  "director": "Terence Young",
+  "lead": "Sean Connery",
+  "genre": "Spy",
+  "collections": [
+   "James Bond"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Goldfinger",
+  "year": 1964,
+  "director": "Guy Hamilton",
+  "lead": "Sean Connery",
+  "genre": "Spy",
+  "collections": [
+   "James Bond"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Thunderball",
+  "year": 1965,
+  "director": "Terence Young",
+  "lead": "Sean Connery",
+  "genre": "Spy",
+  "collections": [
+   "James Bond"
+  ],
+  "animated": false
+ },
+ {
+  "title": "You Only Live Twice",
+  "year": 1967,
+  "director": "Lewis Gilbert",
+  "lead": "Sean Connery",
+  "genre": "Spy",
+  "collections": [
+   "James Bond"
+  ],
+  "animated": false
+ },
+ {
+  "title": "On Her Majesty's Secret Service",
+  "year": 1969,
+  "director": "Peter R. Hunt",
+  "lead": "George Lazenby",
+  "genre": "Spy",
+  "collections": [
+   "James Bond"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Diamonds Are Forever",
+  "year": 1971,
+  "director": "Guy Hamilton",
+  "lead": "Sean Connery",
+  "genre": "Spy",
+  "collections": [
+   "James Bond"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Live and Let Die",
+  "year": 1973,
+  "director": "Guy Hamilton",
+  "lead": "Roger Moore",
+  "genre": "Spy",
+  "collections": [
+   "James Bond"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Man with the Golden Gun",
+  "year": 1974,
+  "director": "Guy Hamilton",
+  "lead": "Roger Moore",
+  "genre": "Spy",
+  "collections": [
+   "James Bond"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Spy Who Loved Me",
+  "year": 1977,
+  "director": "Lewis Gilbert",
+  "lead": "Roger Moore",
+  "genre": "Spy",
+  "collections": [
+   "James Bond"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Moonraker",
+  "year": 1979,
+  "director": "Lewis Gilbert",
+  "lead": "Roger Moore",
+  "genre": "Spy",
+  "collections": [
+   "James Bond"
+  ],
+  "animated": false
+ },
+ {
+  "title": "For Your Eyes Only",
+  "year": 1981,
+  "director": "John Glen",
+  "lead": "Roger Moore",
+  "genre": "Spy",
+  "collections": [
+   "James Bond"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Octopussy",
+  "year": 1983,
+  "director": "John Glen",
+  "lead": "Roger Moore",
+  "genre": "Spy",
+  "collections": [
+   "James Bond"
+  ],
+  "animated": false
+ },
+ {
+  "title": "A View to a Kill",
+  "year": 1985,
+  "director": "John Glen",
+  "lead": "Roger Moore",
+  "genre": "Spy",
+  "collections": [
+   "James Bond"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Living Daylights",
+  "year": 1987,
+  "director": "John Glen",
+  "lead": "Timothy Dalton",
+  "genre": "Spy",
+  "collections": [
+   "James Bond"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Licence to Kill",
+  "year": 1989,
+  "director": "John Glen",
+  "lead": "Timothy Dalton",
+  "genre": "Spy",
+  "collections": [
+   "James Bond"
+  ],
+  "animated": false
+ },
+ {
+  "title": "GoldenEye",
+  "year": 1995,
+  "director": "Martin Campbell",
+  "lead": "Pierce Brosnan",
+  "genre": "Spy",
+  "collections": [
+   "James Bond"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Tomorrow Never Dies",
+  "year": 1997,
+  "director": "Roger Spottiswoode",
+  "lead": "Pierce Brosnan",
+  "genre": "Spy",
+  "collections": [
+   "James Bond"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The World Is Not Enough",
+  "year": 1999,
+  "director": "Michael Apted",
+  "lead": "Pierce Brosnan",
+  "genre": "Spy",
+  "collections": [
+   "James Bond"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Die Another Day",
+  "year": 2002,
+  "director": "Lee Tamahori",
+  "lead": "Pierce Brosnan",
+  "genre": "Spy",
+  "collections": [
+   "James Bond"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Quantum of Solace",
+  "year": 2008,
+  "director": "Marc Forster",
+  "lead": "Daniel Craig",
+  "genre": "Spy",
+  "collections": [
+   "James Bond"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Spectre",
+  "year": 2015,
+  "director": "Sam Mendes",
+  "lead": "Daniel Craig",
+  "genre": "Spy",
+  "collections": [
+   "James Bond"
+  ],
+  "animated": false
+ },
+ {
+  "title": "No Time to Die",
+  "year": 2021,
+  "director": "Cary Joji Fukunaga",
+  "lead": "Daniel Craig",
+  "genre": "Spy",
+  "collections": [
+   "James Bond"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Jaws 2",
+  "year": 1978,
+  "director": "Jeannot Szwarc",
+  "lead": "Roy Scheider",
+  "genre": "Horror",
+  "collections": [
+   "Jaws"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Jaws 3-D",
+  "year": 1983,
+  "director": "Joe Alves",
+  "lead": "Dennis Quaid",
+  "genre": "Horror",
+  "collections": [
+   "Jaws"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Jaws: The Revenge",
+  "year": 1987,
+  "director": "Joseph Sargent",
+  "lead": "Lorraine Gary",
+  "genre": "Horror",
+  "collections": [
+   "Jaws"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Zathura: A Space Adventure",
+  "year": 2005,
+  "director": "Jon Favreau",
+  "lead": "Josh Hutcherson",
+  "genre": "Adventure",
+  "collections": [
+   "Jumanji"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Karate Kid Part III",
+  "year": 1989,
+  "director": "John G. Avildsen",
+  "lead": "Ralph Macchio",
+  "genre": "Sports",
+  "collections": [
+   "Karate Kid"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Next Karate Kid",
+  "year": 1994,
+  "director": "Christopher Cain",
+  "lead": "Pat Morita",
+  "genre": "Sports",
+  "collections": [
+   "Karate Kid"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Lego Ninjago Movie",
+  "year": 2017,
+  "director": "Charlie Bean",
+  "lead": "Jackie Chan",
+  "genre": "Family Comedy",
+  "collections": [
+   "Lego Movie"
+  ],
+  "animated": true
+ },
+ {
+  "title": "The Lord of the Rings",
+  "year": 1978,
+  "director": "Ralph Bakshi",
+  "lead": "Christopher Guard",
+  "genre": "Fantasy",
+  "collections": [
+   "Lord of the Rings"
+  ],
+  "animated": true
+ },
+ {
+  "title": "The Lord of the Rings: The War of the Rohirrim",
+  "year": 2024,
+  "director": "Kenji Kamiyama",
+  "lead": "Brian Cox",
+  "genre": "Fantasy",
+  "collections": [
+   "Lord of the Rings"
+  ],
+  "animated": true
+ },
+ {
+  "title": "The Day the Earth Blew Up: A Looney Tunes Movie",
+  "year": 2024,
+  "director": "Peter Browngardt",
+  "lead": "Eric Bauza",
+  "genre": "Family Comedy",
+  "collections": [
+   "Looney Tunes"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Howard the Duck",
+  "year": 1986,
+  "director": "Willard Huyck",
+  "lead": "Lea Thompson",
+  "genre": "Superhero",
+  "collections": [
+   "Marvel"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Punisher",
+  "year": 1989,
+  "director": "Mark Goldblatt",
+  "lead": "Dolph Lundgren",
+  "genre": "Superhero",
+  "collections": [
+   "Marvel"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Blade",
+  "year": 1998,
+  "director": "Stephen Norrington",
+  "lead": "Wesley Snipes",
+  "genre": "Superhero",
+  "collections": [
+   "Marvel"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Blade II",
+  "year": 2002,
+  "director": "Guillermo del Toro",
+  "lead": "Wesley Snipes",
+  "genre": "Superhero",
+  "collections": [
+   "Marvel"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Daredevil",
+  "year": 2003,
+  "director": "Mark Steven Johnson",
+  "lead": "Ben Affleck",
+  "genre": "Superhero",
+  "collections": [
+   "Marvel"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Hulk",
+  "year": 2003,
+  "director": "Ang Lee",
+  "lead": "Eric Bana",
+  "genre": "Superhero",
+  "collections": [
+   "Marvel"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Blade: Trinity",
+  "year": 2004,
+  "director": "David S. Goyer",
+  "lead": "Wesley Snipes",
+  "genre": "Superhero",
+  "collections": [
+   "Marvel"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Punisher",
+  "year": 2004,
+  "director": "Jonathan Hensleigh",
+  "lead": "Thomas Jane",
+  "genre": "Superhero",
+  "collections": [
+   "Marvel"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Elektra",
+  "year": 2005,
+  "director": "Rob Bowman",
+  "lead": "Jennifer Garner",
+  "genre": "Superhero",
+  "collections": [
+   "Marvel"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Ghost Rider",
+  "year": 2007,
+  "director": "Mark Steven Johnson",
+  "lead": "Nicolas Cage",
+  "genre": "Superhero",
+  "collections": [
+   "Marvel"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Punisher: War Zone",
+  "year": 2008,
+  "director": "Lexi Alexander",
+  "lead": "Ray Stevenson",
+  "genre": "Superhero",
+  "collections": [
+   "Marvel"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Ghost Rider: Spirit of Vengeance",
+  "year": 2011,
+  "director": "Mark Neveldine",
+  "lead": "Nicolas Cage",
+  "genre": "Superhero",
+  "collections": [
+   "Marvel"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The New Mutants",
+  "year": 2020,
+  "director": "Josh Boone",
+  "lead": "Maisie Williams",
+  "genre": "Superhero",
+  "collections": [
+   "Marvel",
+   "X-Men"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Maze Runner: The Scorch Trials",
+  "year": 2015,
+  "director": "Wes Ball",
+  "lead": "Dylan O&apos;Brien",
+  "genre": "Dystopian",
+  "collections": [
+   "Maze Runner"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Maze Runner: The Death Cure",
+  "year": 2018,
+  "director": "Wes Ball",
+  "lead": "Dylan O&apos;Brien",
+  "genre": "Dystopian",
+  "collections": [
+   "Maze Runner"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Men in Black: International",
+  "year": 2019,
+  "director": "F. Gary Gray",
+  "lead": "Chris Hemsworth",
+  "genre": "Sci-fi",
+  "collections": [
+   "Men in Black"
+  ],
+  "animated": false
+ },
+ {
+  "title": "D3: The Mighty Ducks",
+  "year": 1996,
+  "director": "Robert Lieberman",
+  "lead": "Emilio Estevez",
+  "genre": "Sports",
+  "collections": [
+   "Mighty Ducks"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Chronicles of Narnia: The Voyage of the Dawn Treader",
+  "year": 2010,
+  "director": "Michael Apted",
+  "lead": "Ben Barnes",
+  "genre": "Fantasy",
+  "collections": [
+   "Narnia"
+  ],
+  "animated": false
+ },
+ {
+  "title": "National Lampoon's Vacation",
+  "year": 1983,
+  "director": "Harold Ramis",
+  "lead": "Chevy Chase",
+  "genre": "Comedy",
+  "collections": [
+   "National Lampoon's Vacation"
+  ],
+  "animated": false
+ },
+ {
+  "title": "National Lampoon's European Vacation",
+  "year": 1985,
+  "director": "Amy Heckerling",
+  "lead": "Chevy Chase",
+  "genre": "Comedy",
+  "collections": [
+   "National Lampoon's Vacation"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Vegas Vacation",
+  "year": 1997,
+  "director": "Stephen Kessler",
+  "lead": "Chevy Chase",
+  "genre": "Comedy",
+  "collections": [
+   "National Lampoon's Vacation"
+  ],
+  "animated": false
+ },
+ {
+  "title": "A Boy Named Charlie Brown",
+  "year": 1969,
+  "director": "Bill Melendez",
+  "lead": "Peter Robbins",
+  "genre": "Family Comedy",
+  "collections": [
+   "Peanuts"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Snoopy Come Home",
+  "year": 1972,
+  "director": "Bill Melendez",
+  "lead": "Chad Webber",
+  "genre": "Family Comedy",
+  "collections": [
+   "Peanuts"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Beneath the Planet of the Apes",
+  "year": 1970,
+  "director": "Ted Post",
+  "lead": "James Franciscus",
+  "genre": "Sci-fi",
+  "collections": [
+   "Planet of the Apes"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Escape from the Planet of the Apes",
+  "year": 1971,
+  "director": "Don Taylor",
+  "lead": "Roddy McDowall",
+  "genre": "Sci-fi",
+  "collections": [
+   "Planet of the Apes"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Conquest of the Planet of the Apes",
+  "year": 1972,
+  "director": "J. Lee Thompson",
+  "lead": "Roddy McDowall",
+  "genre": "Sci-fi",
+  "collections": [
+   "Planet of the Apes"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Battle for the Planet of the Apes",
+  "year": 1973,
+  "director": "J. Lee Thompson",
+  "lead": "Roddy McDowall",
+  "genre": "Sci-fi",
+  "collections": [
+   "Planet of the Apes"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Planet of the Apes",
+  "year": 2001,
+  "director": "Tim Burton",
+  "lead": "Mark Wahlberg",
+  "genre": "Sci-fi",
+  "collections": [
+   "Planet of the Apes"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Pokémon: Giratina and the Sky Warrior",
+  "year": 2008,
+  "director": "Kunihiko Yuyama",
+  "lead": "Rica Matsumoto",
+  "genre": "Adventure",
+  "collections": [
+   "Pokemon"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Pokémon: Arceus and the Jewel of Life",
+  "year": 2009,
+  "director": "Kunihiko Yuyama",
+  "lead": "Sarah Natochenny",
+  "genre": "Adventure",
+  "collections": [
+   "Pokemon"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Pokémon: Zoroark: Master of Illusions",
+  "year": 2010,
+  "director": "Kunihiko Yuyama",
+  "lead": "Ikue Otani",
+  "genre": "Adventure",
+  "collections": [
+   "Pokemon"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Pokémon the Movie: Black - Victini and Reshiram",
+  "year": 2011,
+  "director": "Kunihiko Yuyama",
+  "lead": "Sarah Natochenny",
+  "genre": "Adventure",
+  "collections": [
+   "Pokemon"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Pokémon the Movie: White - Victini and Zekrom",
+  "year": 2011,
+  "director": "Kunihiko Yuyama",
+  "lead": "Rica Matsumoto",
+  "genre": "Adventure",
+  "collections": [
+   "Pokemon"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Pokémon the Movie: Kyurem vs. the Sword of Justice",
+  "year": 2012,
+  "director": "Kunihiko Yuyama",
+  "lead": "Sarah Natochenny",
+  "genre": "Adventure",
+  "collections": [
+   "Pokemon"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Pokémon the Movie: Genesect and the Legend Awakened",
+  "year": 2013,
+  "director": "Kunihiko Yuyama",
+  "lead": "Sarah Natochenny",
+  "genre": "Adventure",
+  "collections": [
+   "Pokemon"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Pokémon the Movie: Diancie and the Cocoon of Destruction",
+  "year": 2014,
+  "director": "Kunihiko Yuyama",
+  "lead": "Ikue Otani",
+  "genre": "Adventure",
+  "collections": [
+   "Pokemon"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Pokémon the Movie: Hoopa and the Clash of Ages",
+  "year": 2015,
+  "director": "Kunihiko Yuyama",
+  "lead": "Rica Matsumoto",
+  "genre": "Adventure",
+  "collections": [
+   "Pokemon"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Pokémon the Movie: Volcanion and the Mechanical Marvel",
+  "year": 2016,
+  "director": "Kunihiko Yuyama",
+  "lead": "Tyler Bunch",
+  "genre": "Adventure",
+  "collections": [
+   "Pokemon"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Pokémon the Movie: The Power of Us",
+  "year": 2018,
+  "director": "Tetsuo Yajima",
+  "lead": "Sarah Natochenny",
+  "genre": "Adventure",
+  "collections": [
+   "Pokemon"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Pokémon the Movie: Secrets of the Jungle",
+  "year": 2020,
+  "director": "Tetsuo Yajima",
+  "lead": "Sarah Natochenny",
+  "genre": "Adventure",
+  "collections": [
+   "Pokemon"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Angels & Demons",
+  "year": 2009,
+  "director": "Ron Howard",
+  "lead": "Tom Hanks",
+  "genre": "Thriller",
+  "collections": [
+   "Robert Langdon"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Inferno",
+  "year": 2016,
+  "director": "Ron Howard",
+  "lead": "Tom Hanks",
+  "genre": "Thriller",
+  "collections": [
+   "Robert Langdon"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Rocky V",
+  "year": 1990,
+  "director": "John G. Avildsen",
+  "lead": "Sylvester Stallone",
+  "genre": "Sports",
+  "collections": [
+   "Rocky"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Rocky Balboa",
+  "year": 2006,
+  "director": "Sylvester Stallone",
+  "lead": "Sylvester Stallone",
+  "genre": "Sports",
+  "collections": [
+   "Rocky"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Creed II",
+  "year": 2018,
+  "director": "Steven Caple Jr.",
+  "lead": "Michael B. Jordan",
+  "genre": "Sports",
+  "collections": [
+   "Rocky"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Creed III",
+  "year": 2023,
+  "director": "Michael B. Jordan",
+  "lead": "Michael B. Jordan",
+  "genre": "Sports",
+  "collections": [
+   "Rocky"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Scooby Goes Hollywood",
+  "year": 1979,
+  "director": "Ray Patterson",
+  "lead": "Michael Bell",
+  "genre": "Mystery",
+  "collections": [
+   "Scooby-Doo"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Scream 2",
+  "year": 1997,
+  "director": "Wes Craven",
+  "lead": "Neve Campbell",
+  "genre": "Horror",
+  "collections": [
+   "Scream"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Scream 3",
+  "year": 2000,
+  "director": "Wes Craven",
+  "lead": "David Arquette",
+  "genre": "Horror",
+  "collections": [
+   "Scream"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Scream 4",
+  "year": 2011,
+  "director": "Wes Craven",
+  "lead": "Neve Campbell",
+  "genre": "Horror",
+  "collections": [
+   "Scream"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Scream",
+  "year": 2022,
+  "director": "Matt Bettinelli-Olpin",
+  "lead": "Neve Campbell",
+  "genre": "Horror",
+  "collections": [
+   "Scream"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Scream VI",
+  "year": 2023,
+  "director": "Matt Bettinelli-Olpin",
+  "lead": "Courteney Cox",
+  "genre": "Horror",
+  "collections": [
+   "Scream"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Scream 7",
+  "year": 2026,
+  "director": "Kevin Williamson",
+  "lead": "Neve Campbell",
+  "genre": "Horror",
+  "collections": [
+   "Scream"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The SpongeBob Movie: Sponge on the Run",
+  "year": 2020,
+  "director": "Tim Hill",
+  "lead": "Tim Hill",
+  "genre": "Family Comedy",
+  "collections": [
+   "SpongeBob"
+  ],
+  "animated": true
+ },
+ {
+  "title": "The SpongeBob Movie: Search for SquarePants",
+  "year": 2025,
+  "director": "Derek Drymon",
+  "lead": "Tom Kenny",
+  "genre": "Family Comedy",
+  "collections": [
+   "SpongeBob"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Spy Kids 4: All the Time in the World",
+  "year": 2011,
+  "director": "Robert Rodriguez",
+  "lead": "Jessica Alba",
+  "genre": "Family Comedy",
+  "collections": [
+   "Spy Kids"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Star Trek: The Motion Picture",
+  "year": 1979,
+  "director": "Robert Wise",
+  "lead": "William Shatner",
+  "genre": "Sci-fi",
+  "collections": [
+   "Star Trek"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Star Trek II: The Wrath of Khan",
+  "year": 1982,
+  "director": "Nicholas Meyer",
+  "lead": "William Shatner",
+  "genre": "Sci-fi",
+  "collections": [
+   "Star Trek"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Star Trek III: The Search for Spock",
+  "year": 1984,
+  "director": "Leonard Nimoy",
+  "lead": "William Shatner",
+  "genre": "Sci-fi",
+  "collections": [
+   "Star Trek"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Star Trek IV: The Voyage Home",
+  "year": 1986,
+  "director": "Leonard Nimoy",
+  "lead": "William Shatner",
+  "genre": "Sci-fi",
+  "collections": [
+   "Star Trek"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Star Trek V: The Final Frontier",
+  "year": 1989,
+  "director": "William Shatner",
+  "lead": "William Shatner",
+  "genre": "Sci-fi",
+  "collections": [
+   "Star Trek"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Star Trek VI: The Undiscovered Country",
+  "year": 1991,
+  "director": "Nicholas Meyer",
+  "lead": "William Shatner",
+  "genre": "Sci-fi",
+  "collections": [
+   "Star Trek"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Star Trek: Generations",
+  "year": 1994,
+  "director": "David Carson",
+  "lead": "Patrick Stewart",
+  "genre": "Sci-fi",
+  "collections": [
+   "Star Trek"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Star Trek: First Contact",
+  "year": 1996,
+  "director": "Jonathan Frakes",
+  "lead": "Patrick Stewart",
+  "genre": "Sci-fi",
+  "collections": [
+   "Star Trek"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Star Trek: Insurrection",
+  "year": 1998,
+  "director": "Jonathan Frakes",
+  "lead": "Patrick Stewart",
+  "genre": "Sci-fi",
+  "collections": [
+   "Star Trek"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Star Trek: Nemesis",
+  "year": 2002,
+  "director": "Stuart Baird",
+  "lead": "Patrick Stewart",
+  "genre": "Sci-fi",
+  "collections": [
+   "Star Trek"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Star Trek Beyond",
+  "year": 2016,
+  "director": "Justin Lin",
+  "lead": "Chris Pine",
+  "genre": "Sci-fi",
+  "collections": [
+   "Star Trek"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Star Wars: The Clone Wars",
+  "year": 2008,
+  "director": "Dave Filoni",
+  "lead": "Matt Lanter",
+  "genre": "Sci-fi",
+  "collections": [
+   "Star Wars"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Super Mario Bros.",
+  "year": 1993,
+  "director": "Annabel Jankel",
+  "lead": "Bob Hoskins",
+  "genre": "Adventure",
+  "collections": [
+   "Super Mario"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Taken 2",
+  "year": 2012,
+  "director": "Olivier Megaton",
+  "lead": "Liam Neeson",
+  "genre": "Action",
+  "collections": [
+   "Taken"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Taken 3",
+  "year": 2014,
+  "director": "Olivier Megaton",
+  "lead": "Liam Neeson",
+  "genre": "Action",
+  "collections": [
+   "Taken"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Teenage Mutant Ninja Turtles",
+  "year": 1990,
+  "director": "Steve Barron",
+  "lead": "Judith Hoag",
+  "genre": "Action",
+  "collections": [
+   "Teenage Mutant Ninja Turtles"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Teenage Mutant Ninja Turtles II: The Secret of the Ooze",
+  "year": 1991,
+  "director": "Michael Pressman",
+  "lead": "Paige Turco",
+  "genre": "Action",
+  "collections": [
+   "Teenage Mutant Ninja Turtles"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Teenage Mutant Ninja Turtles III",
+  "year": 1993,
+  "director": "Stuart Gillard",
+  "lead": "Elias Koteas",
+  "genre": "Action",
+  "collections": [
+   "Teenage Mutant Ninja Turtles"
+  ],
+  "animated": false
+ },
+ {
+  "title": "TMNT",
+  "year": 2007,
+  "director": "Kevin Munroe",
+  "lead": "Patrick Stewart",
+  "genre": "Action",
+  "collections": [
+   "Teenage Mutant Ninja Turtles"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Teenage Mutant Ninja Turtles",
+  "year": 2014,
+  "director": "Jonathan Liebesman",
+  "lead": "Megan Fox",
+  "genre": "Action",
+  "collections": [
+   "Teenage Mutant Ninja Turtles"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Teenage Mutant Ninja Turtles: Out of the Shadows",
+  "year": 2016,
+  "director": "Dave Green",
+  "lead": "Megan Fox",
+  "genre": "Action",
+  "collections": [
+   "Teenage Mutant Ninja Turtles"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Terminator 3: Rise of the Machines",
+  "year": 2003,
+  "director": "Jonathan Mostow",
+  "lead": "Arnold Schwarzenegger",
+  "genre": "Sci-fi",
+  "collections": [
+   "Terminator"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Terminator Salvation",
+  "year": 2009,
+  "director": "McG",
+  "lead": "Christian Bale",
+  "genre": "Sci-fi",
+  "collections": [
+   "Terminator"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Terminator Genisys",
+  "year": 2015,
+  "director": "Alan Taylor",
+  "lead": "Arnold Schwarzenegger",
+  "genre": "Sci-fi",
+  "collections": [
+   "Terminator"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Terminator: Dark Fate",
+  "year": 2019,
+  "director": "Tim Miller",
+  "lead": "Linda Hamilton",
+  "genre": "Sci-fi",
+  "collections": [
+   "Terminator"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Godfather Part III",
+  "year": 1990,
+  "director": "Francis Ford Coppola",
+  "lead": "Al Pacino",
+  "genre": "Drama",
+  "collections": [
+   "The Godfather"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Muppet Movie",
+  "year": 1979,
+  "director": "James Frawley",
+  "lead": "Jim Henson",
+  "genre": "Family Comedy",
+  "collections": [
+   "The Muppets"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Great Muppet Caper",
+  "year": 1981,
+  "director": "Jim Henson",
+  "lead": "Jim Henson",
+  "genre": "Family Comedy",
+  "collections": [
+   "The Muppets"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Muppets Take Manhattan",
+  "year": 1984,
+  "director": "Frank Oz",
+  "lead": "Jim Henson",
+  "genre": "Family Comedy",
+  "collections": [
+   "The Muppets"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Muppet Christmas Carol",
+  "year": 1992,
+  "director": "Brian Henson",
+  "lead": "Michael Caine",
+  "genre": "Holiday",
+  "collections": [
+   "The Muppets"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Muppet Treasure Island",
+  "year": 1996,
+  "director": "Brian Henson",
+  "lead": "Tim Curry",
+  "genre": "Adventure",
+  "collections": [
+   "The Muppets"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Muppets from Space",
+  "year": 1999,
+  "director": "Tim Hill",
+  "lead": "Dave Goelz",
+  "genre": "Family Comedy",
+  "collections": [
+   "The Muppets"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Muppets Most Wanted",
+  "year": 2014,
+  "director": "James Bobin",
+  "lead": "Ricky Gervais",
+  "genre": "Family Comedy",
+  "collections": [
+   "The Muppets"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Transformers: The Movie",
+  "year": 1986,
+  "director": "Nelson Shin",
+  "lead": "Orson Welles",
+  "genre": "Action",
+  "collections": [
+   "Transformers"
+  ],
+  "animated": true
+ },
+ {
+  "title": "Tron",
+  "year": 1982,
+  "director": "Steven Lisberger",
+  "lead": "Jeff Bridges",
+  "genre": "Sci-fi",
+  "collections": [
+   "Tron"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Twilight Saga: New Moon",
+  "year": 2009,
+  "director": "Chris Weitz",
+  "lead": "Kristen Stewart",
+  "genre": "Romantic",
+  "collections": [
+   "Twilight"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Twilight Saga: Eclipse",
+  "year": 2010,
+  "director": "David Slade",
+  "lead": "Kristen Stewart",
+  "genre": "Romantic",
+  "collections": [
+   "Twilight"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Twilight Saga: Breaking Dawn - Part 1",
+  "year": 2011,
+  "director": "Bill Condon",
+  "lead": "Kristen Stewart",
+  "genre": "Romantic",
+  "collections": [
+   "Twilight"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Twilight Saga: Breaking Dawn - Part 2",
+  "year": 2012,
+  "director": "Bill Condon",
+  "lead": "Kristen Stewart",
+  "genre": "Romantic",
+  "collections": [
+   "Twilight"
+  ],
+  "animated": false
+ },
+ {
+  "title": "The Wiz",
+  "year": 1978,
+  "director": "Sidney Lumet",
+  "lead": "Diana Ross",
+  "genre": "Musical",
+  "collections": [
+   "Wizard of Oz"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Return to Oz",
+  "year": 1985,
+  "director": "Walter Murch",
+  "lead": "Fairuza Balk",
+  "genre": "Fantasy",
+  "collections": [
+   "Wizard of Oz"
+  ],
+  "animated": false
+ },
+ {
+  "title": "Oz the Great and Powerful",
+  "year": 2013,
+  "director": "Sam Raimi",
+  "lead": "James Franco",
+  "genre": "Fantasy",
+  "collections": [
+   "Wizard of Oz"
+  ],
+  "animated": false
+ }
+]
