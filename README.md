@@ -46,8 +46,21 @@ The Collections page uses the workbook's Collection column. A movie can be in
 several, separated by commas, so collection names cannot contain commas.
 Collections with a single film stay hidden until a second film joins them.
 
+`unseen.json` lists films not watched yet (title, year, director, lead, genre,
+collections, animated). They never count toward ratings, ranks or stats. They
+appear in Rankings with **Show unseen** on (off by default), in search, and in
+their collections, including the "Unfinished collections" row: 3+ films with
+1–2 seen. When a film with a matching title and year (±1) appears in the sheet,
+the server drops it from the unseen list on the next refresh, so it becomes a
+normal movie automatically. To add more, append entries using the sheet's
+genre and collection names, plus a poster in `posters.json`.
+
 Poster mappings use `Title|Year` keys in `posters.json` with numeric asset IDs
-under `web/posters/<id>.webp`. New films appear automatically with a title
-placeholder until artwork is added. Reordering rows does not change posters.
+under `web/posters/<id>.webp`. An exact title match wins; otherwise a film
+matches a poster from the same year whose title is close (ignoring punctuation,
+case, a leading "The", small typos, or a shortened title). About 460 likely
+future watches already have posters, so they show up as soon as they're added
+to the sheet. Other new films appear with a title placeholder until artwork is
+added. Reordering rows does not change posters.
 Film artwork comes from TMDB and Cinemeta/MetaHub. The typeface is DM Sans;
 icon and font licenses are in `web/`.

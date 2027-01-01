@@ -28,7 +28,7 @@ img{display:block;max-width:100%}
 .wrap{width:var(--wrap);margin:auto}
 .loading{padding:100px 0}
 header{background:var(--bg)}
-.mast,.brand,nav,.pair,.section-head,.panel-header,.chart-tools,.legend,.caption,.stats a div,.tile-sub,.tile-sub b,.text-link,.switch,.filters,.results-info,.scores,footer{display:flex;align-items:center}
+.mast,.brand,nav,.pair,.section-head,.panel-header,.chart-tools,.caption,.stats a div,.text-link,.switch,.filters,.results-info,.scores,footer{display:flex;align-items:center}
 .mast{height:74px;gap:clamp(24px,5.2vw,92px)}
 .brand{gap:11px;letter-spacing:-.9px;font-size:23px;font-weight:760;white-space:nowrap}
 /* Same look as the perfect-10 rating star, without the number. */
@@ -57,6 +57,7 @@ h1{font-weight:800;font-size:clamp(58px,8vw,132px);line-height:.9;letter-spacing
 .stats a div{font-size:32px;letter-spacing:-1.2px;font-weight:750;color:var(--text);line-height:1;margin-bottom:8px;align-items:baseline;white-space:nowrap}
 .stats .icon{width:25px;height:25px;margin-right:10px;color:var(--gold);align-self:center}
 .stats .icon.heart{color:#ff7a93}
+.icon.filled{fill:currentColor;stroke:none;filter:drop-shadow(0 0 6px rgb(255 90 125/.55))}
 .stats a:hover div{color:var(--gold)}
 .stats small,.scores small{font-size:15px;font-weight:480;color:var(--soft);letter-spacing:0;margin-left:5px}
 .caption{position:absolute;z-index:1;right:0;bottom:0;gap:16px;background:var(--bg);padding:10px 10px 10px 18px;max-width:100%}
@@ -70,26 +71,31 @@ h1{font-weight:800;font-size:clamp(58px,8vw,132px);line-height:.9;letter-spacing
 .panel{background:var(--panel);border-radius:4px;padding:26px 28px}
 .panel-header{justify-content:space-between;gap:12px}
 h2{font-weight:720;font-size:21px;letter-spacing:-.6px;line-height:1.25}
-.chart{padding-bottom:54px;--color:var(--muted)}
-.chart.band{--color:var(--gold)}
+.chart{padding-bottom:54px}
 .panel-header>.control{background:none;color:var(--soft);margin:-7px -9px -7px 0}
-.chart-tools{height:30px;gap:22px;margin:9px 0 23px}
-.legend{font-size:13px;color:#bfc2cd;gap:8px}
-.legend b{width:10px;height:10px;background:var(--color)}
-.legend .line{height:2px;width:18px;position:relative;background:var(--gold)}
-.legend .line:before{content:"";position:absolute;width:7px;height:7px;top:-2.5px;left:5px;border-radius:50%;background:inherit}
+.chart-tools{gap:22px;margin:14px 0 30px}
+/* Headline figures above the rating chart. */
+.summary{display:flex;gap:clamp(18px,2.4vw,36px);border:0;padding:0;font-size:13px}
+.summary div{display:grid;gap:3px}
+.summary dt{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.summary dd{font-size:18px;font-weight:720;letter-spacing:-.3px;color:var(--text)}
 .switch{margin-left:auto;background:var(--raised);border-radius:4px;overflow:hidden;font-size:12px;font-weight:600}
 .switch button{padding:6px 12px;line-height:16px;color:var(--soft)}
 .switch button[aria-pressed=true]{background:var(--gold);color:var(--bg)}
 .plot{display:grid;grid-template-columns:repeat(var(--bins),minmax(0,1fr));height:clamp(166px,12.9vw,195px);position:relative;margin:0 0 0 37px;color:var(--soft);font-size:12px;isolation:isolate;font-variant-numeric:tabular-nums}
-.decade .plot{margin-right:28px}
-.gridline{height:1px;position:absolute;left:0;right:0;border-top:1px solid var(--edge);pointer-events:none}
-.gridline:first-child{border-color:var(--muted)}
+.gridline{height:1px;position:absolute;left:0;right:0;border-top:1px dashed #2a2d34;pointer-events:none}
+.gridline:first-child{border-top:1px solid var(--muted)}
 .gridline span{position:absolute;right:calc(100% + 10px);transform:translateY(-53%)}
-.gridline span+span{right:auto;left:calc(100% + 10px)}
-.bin{display:flex;align-items:flex-end;justify-content:center;position:relative}
-.bin:hover,.bin:focus-visible{background:var(--raised)}
-.bar{display:block;width:57%;max-width:42px;min-height:1.5px;position:relative;background:var(--color)}
+.bin{display:flex;align-items:flex-end;justify-content:center;position:relative;border-radius:4px 4px 0 0}
+.bin:hover,.bin:focus-visible{background:rgb(255 255 255/.04)}
+/* Each bar takes its band's star colour, with a rounded top and a soft sheen. */
+.bar{display:block;width:62%;max-width:46px;min-height:2px;position:relative;border-radius:4px 4px 0 0;
+  background:linear-gradient(180deg,rgb(255 255 255/.14),transparent 60%),var(--star);transition:filter .15s}
+.bin:hover .bar,.bin:focus-visible .bar{filter:brightness(1.15)}
+.s10 .bar{box-shadow:0 0 14px rgb(255 200 60/.45)}
+/* Dashed marker for the average rating. */
+.mean{position:absolute;z-index:2;top:-6px;bottom:0;border-left:1.5px dashed rgb(247 246 242/.55);pointer-events:none}
+.mean span{position:absolute;top:-20px;left:0;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--text);white-space:nowrap;background:var(--panel);padding:0 5px}
 .bar strong,.axis,.tip{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
 .bar strong{bottom:calc(100% + 5px);font-weight:570;color:#ededf0}
 .axis{top:calc(100% + 12px);display:flex;align-items:center;color:#bfc1c9;font-weight:480}
@@ -105,47 +111,42 @@ h2{font-weight:720;font-size:21px;letter-spacing:-.6px;line-height:1.25}
 .rating-inline{display:inline-flex;align-items:center;gap:.22em;font-style:normal;white-space:nowrap;font-variant-numeric:tabular-nums}
 .rating-inline svg{width:1em;height:1em;flex:none;fill:var(--star);stroke:var(--star);stroke-width:2;stroke-linejoin:round}
 /* A perfect 10 gets a bright rim and a glow so it stands apart from a 9. */
+/* Unseen: an empty grey outline star, no number. */
+.rating.unseen svg,.rating-inline.unseen svg{fill:none;stroke:#868a95;stroke-width:1.6}
 .s10 svg{stroke:#fff6d1;stroke-width:1.5;filter:drop-shadow(0 0 .2em rgb(255 200 60/.75))}
 .s1,.s2,.s3,.s4,.s5,.s6{--ink:#f7f6f2}
 .s7,.s8,.s9,.s10{--ink:#111215}
-.curve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:var(--gold);stroke-width:2.7px}
-.dot{position:absolute;z-index:1;width:9px;height:9px;border-radius:50%;background:var(--gold);transform:translateY(-50%)}
 .tip{z-index:3;display:none;top:-24px;transform:translate(calc(-1 * var(--offset)),-50%);color:var(--bg);padding:9px 12px;border-radius:4px;background:var(--text);pointer-events:none}
 .bin:hover .tip,.bin:focus-visible .tip{display:block}
 .shelf{margin:52px 0}
 .section-head{gap:22px;margin-bottom:19px}
 .section-head h2{margin-right:auto;letter-spacing:-1px;font-weight:780;font-size:30px}
 .text-link{color:var(--gold);font-size:14px;font-weight:600}
-.posters{display:grid;grid-auto-flow:column;gap:18px;grid-auto-columns:calc((100% - 90px)/6);overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.posters{display:grid;grid-auto-flow:column;gap:18px;grid-auto-columns:calc((100% - 90px)/6);overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+  padding:14px;margin:-14px;scroll-padding-inline:14px}
 .posters::-webkit-scrollbar{display:none}
-.tile-wrap{position:relative;scroll-snap-align:start;align-self:start}
-.tile{display:block;width:100%;text-align:left;position:relative}
 .perfect-tag{display:inline-flex;align-items:center;gap:3px;padding:4px 7px;border-radius:3px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1;white-space:nowrap;
-  color:#3d2800;background:linear-gradient(160deg,#fff1b0,#ffcf4a 55%,#e0a224);box-shadow:0 2px 10px rgb(0 0 0/.45)}
+  color:#3d2800;background:#ffd748;box-shadow:0 2px 10px rgb(0 0 0/.45)}
 .perfect-tag .laurel{height:15px;width:auto;color:#6b4600}
 .perfect-tag .laurel .olive{fill:#6b4600}
 .perfect-tag:hover{filter:brightness(1.08)}
-.tile-tags{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 /* Favorite heart: links to the Favorites page wherever a favorite appears. */
 .fav-tag{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;color:#ff7a93;line-height:1}
 .fav-tag svg{width:18px;height:18px;fill:currentColor;filter:drop-shadow(0 0 5px rgb(255 90 125/.55))}
 .fav-tag:hover{color:#ffa6b7}
 .fav-tag.labeled{padding:4px 8px 4px 6px;border-radius:3px;background:rgb(255 122 147/.15);font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .fav-tag.labeled svg{width:13px;height:13px}
-.tile-tags .fav-tag,.fav .fav-tag{width:28px;height:28px;border-radius:50%;background:rgb(17 18 21/.8);box-shadow:0 2px 10px rgb(0 0 0/.45)}
-.tile-tags .fav-tag svg,.fav .fav-tag svg{width:16px;height:16px}
+.fav .fav-tag{width:28px;height:28px;border-radius:50%;background:rgb(17 18 21/.8);box-shadow:0 2px 10px rgb(0 0 0/.45)}
+.fav .fav-tag svg{width:16px;height:16px}
 .fav .fav-tag{position:absolute;top:8px;right:8px}
 .rank .fav-tag{margin-left:8px;vertical-align:1px}
 .rank .perfect-tag{margin-left:12px;vertical-align:1px}
-.tile:focus-visible{outline-offset:-3px}
 .poster{width:100%;aspect-ratio:2/3;border-radius:4px;background:var(--raised);object-fit:cover}
+/* A perfect 10's poster: the same bright rim and gold glow as its star. */
+.poster.glow{box-shadow:0 0 0 1.5px #fff6d1,0 0 16px 2px rgb(255 200 60/.55)}
+.result .poster.glow,#matches .poster.glow{box-shadow:0 0 0 1px #fff6d1,0 0 9px rgb(255 200 60/.6)}
+.frame .poster.glow{box-shadow:none}
 .placeholder{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:5%;text-align:center;font-size:14px;color:var(--gold);overflow:hidden}
-.tile:hover strong{color:var(--gold)}
-.position{position:absolute;top:0;left:0;font-variant-numeric:tabular-nums;font-size:17px;font-weight:800;color:var(--bg);text-align:center;line-height:36px;min-width:36px;background:var(--gold);border-radius:4px 0 0 0}
-.low .position{background:var(--text)}
-.tile strong{display:block;font-size:16px;font-weight:620;line-height:1.3;margin:13px 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tile-sub{color:var(--soft);font-size:13px;justify-content:space-between}
-.tile-sub b{color:var(--text);font-size:14px}
 .measure{display:grid;grid-template-columns: minmax(115px,30%) auto 58px;gap:16px;align-items:center;padding:7px 0;font-size:14px}
 .measure>b{text-align:right}
 .track{background:var(--raised);height:8px;display:block}
@@ -168,6 +169,19 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .all-groups .measure{border-top:1px solid var(--edge);padding:12px 0}
 .filters,.results-info{gap:12px;flex-wrap:wrap}
 .filters select:last-child{margin-left:auto}
+/* "Show unseen" switch. It sits at the right, ahead of the sort menu. */
+.filters .toggle{margin-left:auto;display:inline-flex;align-items:center;gap:9px;font-size:14px;color:var(--soft);padding:6px 2px;white-space:nowrap}
+.filters .toggle+select{margin-left:0}
+.toggle i{position:relative;width:32px;height:18px;border-radius:9px;background:var(--raised);box-shadow:inset 0 0 0 1px #474b55;transition:background .15s}
+.toggle i:after{content:"";position:absolute;top:3px;left:3px;width:12px;height:12px;border-radius:50%;background:#9a9ea8;transition:transform .15s}
+.toggle:hover{color:var(--text)}
+.toggle[aria-pressed=true]{color:var(--text)}
+.toggle[aria-pressed=true] i{background:var(--gold);box-shadow:none}
+.toggle[aria-pressed=true] i:after{transform:translateX(14px);background:var(--bg)}
+@media (prefers-reduced-motion:reduce){.toggle i,.toggle i:after{transition:none}}
+/* Unseen rows: greyed poster and softer title. */
+.result.unseen .poster,#matches .unseen .poster{filter:grayscale(1) brightness(.6)}
+.result.unseen strong{color:#c9ccd3}
 .results-info{margin:25px 0 14px;font-size:14px}
 .results-info span{color:var(--soft)}
 .results-info a{margin-left:auto;color:var(--gold)}
@@ -243,6 +257,8 @@ dt{color:var(--soft)}
 /* One slice per film, best to worst, in the star colours. */
 .strip{display:flex;height:10px;border-radius:2px;overflow:hidden}
 .strip i{flex:1;min-width:1px;background:var(--star)}
+.strip i.empty{background:none;box-shadow:inset 0 0 0 1.5px #5d616c}
+.leaf.unseen .poster{filter:grayscale(1) brightness(.6)}
 .extremes{display:grid;gap:5px;font-size:13px;color:#d6d8de}
 .extremes>span{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap}
 .extremes>span>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
@@ -253,6 +269,51 @@ dt{color:var(--soft)}
 .all-groups[open] summary:after{content:"Hide"}
 .all-groups summary span{color:var(--soft);font-size:14px}
 .all-groups input{width:100%;margin:18px 0 6px}
+/* Overview previews: one panel or row per tab, each with a link to the full page. */
+.lead-row{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
+/* The chart grows to match the Up next panel beside it. */
+.lead-row .chart{display:flex;flex-direction:column}
+.lead-row .plot{flex:1 1 auto;height:auto;min-height:clamp(166px,12.9vw,195px)}
+.panel-header .text-link{margin-left:auto}
+.panel-header h2{display:flex;align-items:center;gap:8px}
+.note{color:var(--soft);font-size:14px;margin-top:4px}
+.up-next,.preview{display:flex;flex-direction:column}
+.next-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 14px;margin:18px 0 0}
+/* Preview rails page four posters at a time. The inset padding leaves room for the glow. */
+.preview .preview-row{margin:6px -14px -14px;padding:14px;gap:18px;grid-auto-columns:calc((100% - 54px)/4)}
+.preview-row .mini{scroll-snap-align:start}
+.preview .pair{margin-left:10px}
+/* "…and more": a poster-sized card with two more stacked behind it. */
+.more .stack{display:grid;place-items:center;font-size:34px;font-weight:800;color:var(--soft);letter-spacing:.05em;
+  background:var(--raised);box-shadow:5px -5px 0 -1px #24262c,10px -10px 0 -2px #1f2126}
+.more:hover .stack{color:var(--gold)}
+.boards{margin-top:var(--gap)}
+.mini{display:block;text-align:left;min-width:0}
+.mini strong{display:block;font-size:14px;font-weight:620;line-height:1.3;margin-top:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-art{position:relative;display:block;transition:transform .2s}
+.mini:hover .mini-art{transform:translateY(-4px)}
+.mini .poster{transition:filter .2s}
+.mini-sub{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:2px;font-size:13px}
+.mini small{color:var(--soft);font-size:12px}
+.mini:hover strong{color:var(--gold)}
+/* Rank badge on Top and Bottom 10 posters. */
+.mini-rank{position:absolute;top:0;left:0;min-width:28px;padding:0 6px;line-height:28px;text-align:center;font-size:14px;font-weight:800;
+  font-variant-numeric:tabular-nums;color:var(--bg);background:var(--gold);border-radius:4px 0 4px 0}
+.bottom-preview .mini-rank{background:var(--text)}
+.title-star{width:21px;height:21px;fill:var(--star);stroke:var(--star);stroke-width:2;stroke-linejoin:round}
+.title-star.s10{stroke:#fff6d1;stroke-width:1.5;filter:drop-shadow(0 0 5px rgb(255 200 60/.7))}
+.top-preview{background:radial-gradient(120% 90% at 50% 0,rgb(255 200 70/.08),transparent 60%),var(--panel)}
+.bottom-preview{background:radial-gradient(120% 90% at 50% 0,rgb(160 60 50/.14),transparent 60%),var(--panel)}
+/* Unseen films stay grey until hovered. */
+.mini.unseen .poster{filter:grayscale(1) brightness(.6)}
+.mini.unseen:hover .poster{filter:none}
+.perfect-preview{background:radial-gradient(120% 90% at 50% 0,rgb(255 200 70/.1),transparent 60%),var(--panel)}
+.perfect-preview h2 .laurel{height:26px;width:auto}
+.perfect-preview .mini:hover strong{color:var(--gold)}
+.favorites-preview{background:radial-gradient(120% 90% at 50% 0,rgb(255 110 140/.09),transparent 60%),var(--panel)}
+.title-heart{width:20px;height:20px;fill:#ff7a93;filter:drop-shadow(0 0 6px rgb(255 90 125/.55))}
+.favorites-preview .mini .poster{box-shadow:0 0 0 2px rgb(255 122 147/.5)}
+.favorites-preview .mini:hover strong{color:#ff7a93}
 /* Perfect Movies: a medal ceremony. Spotlight and sunburst behind laurels, gold-framed posters. */
 .perfect{position:relative;overflow:hidden;--gold-hi:#fff3b0;--gold-lo:#c88a12}
 .perfect:before{content:"";position:absolute;left:50%;top:-340px;width:1400px;height:1100px;transform:translateX(-50%);pointer-events:none;z-index:-1;
@@ -313,22 +374,21 @@ dt{color:var(--soft)}
   .panel{padding:21px}
   .chart{padding-bottom:49px}
   .plot{font-size:11px;margin-left:30px}
-  .decade .plot{margin-right:20px}
   .posters{grid-auto-columns:calc((100% - 72px)/5)}
   .series-rail{grid-auto-columns:calc((100% - 36px)/3)}
   .fav-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
   .result{grid-template-columns:45px 2fr 1.1fr .9fr 1.2fr 70px;gap:10px}
 }
 @media(max-width:990px){
+  .lead-row{grid-template-columns:minmax(0,1fr)}
+  .next-row{grid-template-columns:repeat(8,minmax(0,1fr))}
   .stats{grid-template-columns:repeat(2,max-content);justify-content:start;gap:22px 48px}
   .search{width:38px;height:38px;padding:0}
   .search span,kbd{display:none}
   .panel{padding:18px}
   .chart{padding-bottom:45px}
-  .legend{font-size:12px}
   .axis span{display:none}
   .plot{margin-left:25px;font-size:10px}
-  .decade .plot{margin-right:17px}
   .chart-tools{gap:15px}
   .bar{width:62%}
   .results{padding:0 15px}
@@ -351,10 +411,9 @@ dt{color:var(--soft)}
   nav a[aria-current]:after{bottom:0}
   .search{grid-column:2;grid-row:1;width:auto;padding:0 12px}
   .search span{display:block}
-  .grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:minmax(0,1fr)}
   .chart{padding:22px 23px 50px}
   .plot{height:190px;font-size:12px;margin-left:34px}
-  .decade .plot{margin-right:24px}
   .axis span{display:inline}
   .posters{gap:14px;grid-auto-columns:calc((100% - 42px)/4)}
   .measure{gap:10px}
@@ -362,6 +421,7 @@ dt{color:var(--soft)}
   footer{flex-direction:column;align-items:flex-start}
 }
 @media(max-width:700px){
+  .next-row{grid-template-columns:repeat(4,minmax(0,1fr))}
   .section-head{gap:12px}
   .section-head h2{font-size:25px}
   .posters{grid-auto-columns:calc((100% - 28px)/3)}
@@ -385,6 +445,8 @@ dt{color:var(--soft)}
   .breakdown>*{font-size:12px}
 }
 @media(max-width:520px){
+  .preview .preview-row{grid-auto-columns:calc((100% - 14px)/2)}
+  .summary dd{font-size:16px}
   .hero h1{font-size:clamp(44px,14.5vw,60px)}
   .stats{grid-template-columns:repeat(2,max-content);justify-content:start;gap:18px 40px}
   .stats a{font-size:clamp(11px,3.3vw,13px)}
@@ -392,8 +454,6 @@ dt{color:var(--soft)}
   .stats .icon{width:18px;height:18px;margin-right:6px}
   .stats small{font-size:12px;margin-left:3px}
   .still{height:230px}
-  .dot{width:7px;height:7px}
-  .curve{stroke-width:2}
   .shelf{margin:38px 0}
   :root{--wrap:91%}
   nav{gap:6px;justify-content:space-between}
@@ -403,11 +463,9 @@ dt{color:var(--soft)}
   .chart{padding:18px 15px 42px}
   .chart-tools{margin:6px 0 19px}
   .plot{height:158px;font-size:10px;margin-left:24px}
-  .decade .plot{margin-right:16px}
   .axis span{display:none}
   .axis{top:calc(100% + 10px)}
   .gridline span{right:calc(100% + 6px)}
-  .gridline span+span{left:calc(100% + 6px)}
   h2{font-size:18px}
   .section-head .pair{display:none}
   .section-head .text-link{font-size:13px;gap:4px}
@@ -415,7 +473,6 @@ dt{color:var(--soft)}
   .series-rail{grid-auto-columns:78%}
   .fav-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 10px}
   .fav h2{font-size:13px}
-  .tile strong{font-size:14px}
   .measure{font-size:13px}
   .result{gap:6px;grid-template-columns:29px 1fr 58px}
   .result>span{font-size:12px}
@@ -428,7 +485,6 @@ dt{color:var(--soft)}
 }
 @media(max-width:380px){
   .chart-tools{gap:10px}
-  .legend{font-size:11px}
   .bar strong{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
